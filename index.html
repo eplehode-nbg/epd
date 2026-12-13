@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everybody Digs Bill Evans</title>
+<meta name="claude:search" content="An interactive study guide to the jazz pianist Bill Evans, built around his 1959 Riverside album Everybody Digs Bill Evans. Visitors explore the track list on a vinyl record, play along with the two-chord vamp of Peace Piece on an on-screen piano, hear rootless voicings, scrub through a life timeline from 1929 to 1980, see where he sits in jazz history, open recommended playlists on Spotify and take a quiz. Bold mid-century record sleeve look in navy, cobalt, green, yellow and coral.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Besley:ital,wght@0,400;0,600;0,900;1,400;1,700&family=Homemade+Apple&family=Libre+Franklin:wght@400;500;600;700&family=Nothing+You+Could+Do&family=Reenie+Beanie&family=Zeyada&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: a rack of LP sleeves. Full-bleed colour blocks stacked down the page, one playable exhibit per block, in a 1120px column. */
+  --paper:#edf1ec; --surface:#ffffff; --ink:#0f1b3d; --muted:#4d5b7a; --line:rgba(15,27,61,.16);
+  --blue:#1c46c4; --green:#0b6b52; --sun:#f4b41a; --coral:#e9502f;
+  --navy-block:#0f1b3d;
+  --display:"Besley",Georgia,"Times New Roman",serif;
+  --body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --label:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0a1230; --surface:#141f47; --ink:#eef1e8; --muted:#a6b1cc; --line:rgba(238,241,232,.18);
+    --blue:#86a6ff; --green:#3fcf9f; --coral:#ff7a5a; --navy-block:#18275e;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0a1230; --surface:#141f47; --ink:#eef1e8; --muted:#a6b1cc; --line:rgba(238,241,232,.18);
+  --blue:#86a6ff; --green:#3fcf9f; --coral:#ff7a5a; --navy-block:#18275e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);
+  --bg:var(--paper);--fg:var(--ink);--fg-muted:var(--muted);--card:var(--surface);--rule:var(--line);--accent:var(--blue);--on-accent:var(--paper)}
+img,svg,canvas{max-width:100%}
+.b-navy{--bg:var(--navy-block);--fg:#f3f5ea;--fg-muted:#b9c3da;--card:rgba(255,255,255,.07);--rule:rgba(243,245,234,.22);--accent:#f4b41a;--on-accent:#0f1b3d}
+.b-green{--bg:#0b5a46;--fg:#f0f6ea;--fg-muted:#b9dccb;--card:rgba(255,255,255,.09);--rule:rgba(240,246,234,.24);--accent:#f4b41a;--on-accent:#0f1b3d}
+.b-blue{--bg:#1c46c4;--fg:#ffffff;--fg-muted:#d2dcfc;--card:rgba(255,255,255,.11);--rule:rgba(255,255,255,.28);--accent:#f4b41a;--on-accent:#0f1b3d}
+.b-sun{--bg:#f4b41a;--fg:#0f1b3d;--fg-muted:#4a3d12;--card:rgba(255,255,255,.5);--rule:rgba(15,27,61,.28);--accent:#0f1b3d;--on-accent:#f4b41a}
+section,footer{background:var(--bg);color:var(--fg);padding:clamp(56px,8vw,104px) 0;scroll-margin-top:56px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h2{font-weight:900;font-size:clamp(2.1rem,5.4vw,3.9rem);line-height:1;letter-spacing:-.015em}
+h3{font-weight:600;font-size:1.35rem;line-height:1.2}
+p{margin:0}
+.lede{font-size:1.2rem;line-height:1.55;max-width:62ch}
+.prose{max-width:65ch;display:grid;gap:1em}
+.eyebrow{font:600 .95rem/1.2 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--fg-muted)}
+.head{display:grid;gap:18px;margin-bottom:clamp(28px,4vw,48px)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.b-navy :focus-visible,.b-green :focus-visible,.b-blue :focus-visible{outline-color:#f4b41a}
+
+/* buttons */
+.btn{font:600 1rem/1 var(--label);letter-spacing:.08em;text-transform:uppercase;padding:.8em 1.25em;border:2px solid var(--fg);background:var(--fg);color:var(--bg);border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5em;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.hot{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{font-size:.9rem;padding:.6em 1em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{font:600 .95rem/1 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px;display:inline-block}
+.sp:hover{color:var(--accent)}
+.tag{font:600 .8rem/1 var(--label);letter-spacing:.12em;text-transform:uppercase;padding:.4em .7em;border-radius:4px;border:1.5px solid var(--rule);display:inline-block}
+.tag.solo{background:var(--coral);border-color:var(--coral);color:#fff}
+.tag.trio{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+
+/* top nav */
+.top{position:sticky;top:0;z-index:20;background:var(--navy-block);color:#f3f5ea;border-bottom:3px solid #f4b41a}
+.top .wrap{display:flex;gap:20px;align-items:center;height:53px}
+.brand{font:900 1.05rem var(--display);white-space:nowrap;color:#f3f5ea;text-decoration:none}
+.brand em{color:#f4b41a}
+.top nav{display:flex;gap:4px;overflow-x:auto;min-width:0;scrollbar-width:none;margin-left:auto}
+.top nav a{font:600 .95rem var(--label);letter-spacing:.1em;text-transform:uppercase;color:#f3f5ea;text-decoration:none;padding:8px 10px;white-space:nowrap;border-radius:4px}
+.top nav a:hover,.top nav a.here{background:#f4b41a;color:#0f1b3d}
+
+/* hero */
+.hero{padding-top:clamp(36px,5vw,64px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px);align-items:start}
+h1{font-weight:900;font-size:clamp(2.9rem,10.4vw,7rem);line-height:.92;letter-spacing:-.03em;margin:14px 0 30px}
+h1 .nb{display:block;white-space:nowrap}
+@media (min-width:821px){.hero-art{margin-top:clamp(-124px,-9.5vw,-60px)}}
+h1 em{font-style:italic;font-weight:700;color:#f4b41a;display:inline-block;transform:rotate(-4deg);transform-origin:left bottom}
+.hero-art svg{display:block;width:100%;height:auto}
+.rings circle{transform-origin:300px 215px;animation:ring 6s ease-out infinite}
+.rings circle:nth-child(2){animation-delay:2s}
+.rings circle:nth-child(3){animation-delay:4s}
+@keyframes ring{from{transform:scale(.86);opacity:.7}to{transform:scale(1.25);opacity:0}}
+.sleeve-note{margin:clamp(36px,5vw,60px) 0 18px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.q{background:var(--card);border:1.5px solid var(--rule);border-radius:6px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;text-align:left;color:inherit;font:inherit;cursor:pointer;min-height:230px;transition:transform .15s,background .15s}
+.q:hover{transform:rotate(-1deg) translateY(-3px);background:rgba(255,255,255,.12)}
+.q blockquote{margin:0;font:italic 400 1.08rem/1.4 var(--display)}
+.q .sig{margin-top:auto;font-size:1.9rem;line-height:1.1;color:#f4b41a}
+.q .who{font:600 .85rem var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-muted)}
+.q .back{display:none;font-size:.95rem;line-height:1.5}
+.q[aria-pressed="true"]{background:#f4b41a;color:#0f1b3d;border-color:#f4b41a}
+.q[aria-pressed="true"] blockquote{display:none}
+.q[aria-pressed="true"] .back{display:block}
+.q[aria-pressed="true"] .sig{color:#0f1b3d}
+.q[aria-pressed="true"] .who{color:#4a3d12}
+.q.you{cursor:default;border-style:dashed;grid-column:1/-1;min-height:0;flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;padding-bottom:18px}
+.q.you label{width:100%}
+.q.you .sig{margin:0;min-width:120px}
+.q.you:hover{transform:none;background:var(--card)}
+.q.you label{font:600 .85rem var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-muted)}
+.q.you input{flex:1 1 240px;min-width:0;font:inherit;font-size:.98rem;color:var(--fg);background:transparent;border:0;border-bottom:1.5px solid var(--rule);padding:6px 0}
+.q.you #sign-name{flex:0 1 220px}
+.q.you input::placeholder{color:var(--fg-muted);opacity:.8}
+
+/* album */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:clamp(28px,4vw,44px) 0}
+.stat{border-top:4px solid var(--fg);padding-top:10px}
+.stat b{font:900 2.6rem/1 var(--display);display:block;font-variant-numeric:tabular-nums}
+.stat span{font:600 .95rem/1.25 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);display:block;margin-top:6px}
+.strip{display:flex;height:46px;border-radius:6px;overflow:hidden;gap:2px}
+.strip button{border:0;padding:0;cursor:pointer;min-width:6px;opacity:.5;transition:opacity .15s,transform .15s}
+.strip button.solo{background:var(--coral)}
+.strip button.trio{background:var(--blue)}
+.strip button:hover,.strip button.sel{opacity:1}
+.strip button.sel{box-shadow:inset 0 0 0 3px var(--fg)}
+.strip-key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:.92rem;color:var(--fg-muted)}
+.strip-key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.player{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:36px;align-items:start}
+.disc{position:relative}
+.disc svg{display:block;width:100%;height:auto}
+.disc .spin{transform-origin:200px 200px}
+.disc.go .spin{animation:rpm 1.8s linear 2}
+@keyframes rpm{to{transform:rotate(360deg)}}
+.groove{fill:none;stroke:rgba(255,255,255,.09);cursor:pointer;transition:stroke .2s}
+.groove:hover{stroke:rgba(255,255,255,.28)}
+.groove.sel{stroke:#f4b41a}
+.sides{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tracklist{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:4px}
+.tracklist button{width:100%;display:grid;grid-template-columns:2.2em 1fr auto auto;gap:10px;align-items:center;text-align:left;font:inherit;color:var(--fg);background:transparent;border:0;border-bottom:1.5px solid var(--rule);padding:10px 6px;cursor:pointer}
+.tracklist button:hover{background:var(--card)}
+.tracklist button.sel{background:var(--fg);color:var(--bg)}
+.tracklist .n{font:700 1rem var(--label);opacity:.7}
+.tracklist .t{font:600 1.08rem var(--display)}
+.tracklist .d{font-variant-numeric:tabular-nums;font-size:.92rem;opacity:.8}
+.detail{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.detail h3{font-size:1.8rem;font-weight:900}
+.detail dl{margin:0;display:grid;gap:12px}
+.detail dt{font:600 .85rem var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.detail dd{margin:2px 0 0}
+
+/* keyboard */
+.keys{position:relative;height:150px;user-select:none;-webkit-user-select:none;touch-action:none;border-radius:0 0 8px 8px;overflow:hidden;background:#0a0f22;border-top:6px solid #0a0f22}
+.key{position:absolute;top:0;border:0;padding:0;margin:0;display:block}
+.wk{height:100%;background:#f7f6ee;box-shadow:inset -1px 0 0 #b9bdc7,inset 0 -8px 0 #dcdcd0;border-radius:0 0 4px 4px;z-index:1}
+.bk{height:62%;background:#12172b;border-radius:0 0 3px 3px;z-index:2;box-shadow:inset 0 -6px 0 #2a3050}
+button.key{cursor:pointer}
+.wk.on{background:#f4b41a;box-shadow:inset -1px 0 0 #b98707,inset 0 -4px 0 #d79a0b}
+.bk.on{background:#e9502f;box-shadow:none}
+.key.bass{background:#e9502f;box-shadow:inset -1px 0 0 #a8351c}
+.keys.inside .bk{opacity:.28;pointer-events:none}
+.keys.mini{height:74px;touch-action:auto}
+.keys .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:600 .8rem var(--label);color:#6a7088;pointer-events:none;text-transform:uppercase}
+
+/* peace piece */
+.pp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pond{position:relative;border-radius:10px 10px 0 0;background:#08463a;height:230px;overflow:hidden}
+.pond canvas{position:absolute;inset:0;width:100%;height:100%}
+.chords{position:absolute;left:14px;right:14px;bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chord{border:2px solid rgba(240,246,234,.35);border-radius:6px;padding:10px 12px;transition:background .25s,color .25s,border-color .25s}
+.chord b{font:900 1.6rem/1 var(--display);display:block}
+.chord span{font:600 .82rem var(--label);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.chord.on{background:#f4b41a;border-color:#f4b41a;color:#0f1b3d}
+.beats{position:absolute;top:14px;left:14px;display:flex;gap:6px}
+.beats i{width:10px;height:10px;border-radius:50%;background:rgba(240,246,234,.25)}
+.beats i.on{background:#f4b41a}
+.pond-msg{position:absolute;top:10px;right:14px;font:600 .85rem var(--label);letter-spacing:.12em;text-transform:uppercase;color:#b9dccb}
+.controls{display:grid;gap:14px;margin-top:18px}
+.tempo{display:flex;gap:12px;align-items:center;font:600 .95rem var(--label);letter-spacing:.08em;text-transform:uppercase}
+.tempo input{flex:1;accent-color:#f4b41a;min-width:0}
+.tempo output{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;gap:6px}
+.steps li::before{content:counter(s);font:900 1.4rem/1.2 var(--display);color:var(--accent)}
+
+/* lab */
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:22px;display:grid;gap:14px;align-content:start}
+.card p{font-size:.98rem}
+.legend{font-size:.88rem;color:var(--fg-muted);display:flex;gap:16px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.now{font:600 .95rem var(--label);letter-spacing:.1em;text-transform:uppercase;min-height:1.4em;color:var(--accent)}
+
+/* life */
+.axis{position:relative;height:64px;margin:8px 0 26px}
+.axis::before{content:"";position:absolute;left:0;right:0;top:30px;height:4px;background:var(--rule);border-radius:2px}
+.axis button{position:absolute;top:21px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid var(--fg);background:var(--bg);cursor:pointer;padding:0;transition:transform .15s}
+.axis button:hover{transform:scale(1.25)}
+.axis button.sel{background:#f4b41a;border-color:#f4b41a;transform:scale(1.45);z-index:2}
+.axis .yr{position:absolute;top:46px;transform:translateX(-50%);font:600 .85rem var(--label);letter-spacing:.08em;color:var(--fg-muted)}
+.axis .yr.l{transform:none}.axis .yr.r{transform:translateX(-100%)}
+.life-card{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,4vw,48px);background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:clamp(20px,3.4vw,40px);min-height:330px}
+.life-card .big{font:900 clamp(4rem,10vw,6.6rem)/.9 var(--display);color:#f4b41a;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.life-card .age{font:600 1.05rem var(--label);letter-spacing:.12em;text-transform:uppercase;margin-top:12px}
+.life-card .chap{margin-top:14px}
+.life-card .body{display:grid;gap:14px;align-content:start}
+.life-card h3{font-size:1.9rem;font-weight:900}
+.life-nav{display:flex;gap:10px;align-items:center;margin-top:18px}
+.life-nav input{flex:1;min-width:0;accent-color:#f4b41a}
+
+/* history */
+.eras{position:relative;padding:34px 0 30px;margin-top:8px}
+.eras .ticks span{position:absolute;top:0;bottom:0;border-left:1px dashed var(--rule);font:600 .85rem var(--label);letter-spacing:.08em;color:var(--fg-muted);padding-left:5px}
+.eras .life-band{position:absolute;top:26px;bottom:26px;background:var(--sun);opacity:.2;border-radius:4px}
+.eras .album-line{position:absolute;top:26px;bottom:0;width:2px;background:var(--coral);z-index:1}
+.eras .album-line span{position:absolute;bottom:0;left:8px;white-space:nowrap;font:700 .85rem/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--coral)}
+.era{position:relative;height:50px;z-index:2}
+.era button{position:absolute;top:22px;height:22px;border:0;border-radius:4px;background:var(--fg);opacity:.82;cursor:pointer;padding:0}
+.era button:hover{opacity:1}
+.era.sel button{background:var(--blue);opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--blue)}
+.era .nm{position:absolute;top:0;font:600 .95rem/1.3 var(--label);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg),0 0 4px var(--bg)}
+.era.sel .nm{color:var(--blue)}
+.era-info{margin-top:22px;border-left:6px solid var(--blue);padding:4px 0 4px 18px;display:grid;gap:8px;max-width:70ch;min-height:8.5em;align-content:start}
+.webrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,56px);margin-top:clamp(40px,6vw,72px);align-items:center}
+.trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(24px,4vw,56px);margin-top:clamp(40px,6vw,72px);padding-top:clamp(32px,5vw,56px);border-top:1.5px solid var(--rule);align-items:center}
+.sub{font-size:1.8rem;font-weight:900;margin-bottom:8px}
+.web{position:relative;display:grid;grid-template-columns:1fr auto 1fr;gap:18px 46px;align-items:center}
+.web svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.web svg.lines path{fill:none;stroke:var(--fg);opacity:.22;stroke-width:1.5}
+.web svg.lines path.sel{stroke:var(--coral);opacity:1;stroke-width:3}
+.web .col{display:grid;gap:8px;position:relative;z-index:1}
+.web .col h3{font:600 .9rem var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:4px}
+.web .col.r{justify-items:end;text-align:right}
+.node{font:600 1rem var(--display);background:var(--card);color:var(--fg);border:1.5px solid var(--fg);border-radius:999px;padding:8px 14px;cursor:pointer}
+.node:hover{background:var(--fg);color:var(--bg)}
+.node.sel{background:var(--coral);border-color:var(--coral);color:#fff}
+.hub{position:relative;z-index:1;width:112px;height:112px;border-radius:50%;background:var(--sun);color:#0f1b3d;display:grid;place-items:center;text-align:center;font:900 1.15rem/1.05 var(--display)}
+.web-info{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:20px;display:grid;gap:10px;min-height:10em;align-content:start}
+.trio svg{display:block;width:100%;max-width:340px;height:auto;margin:6px auto}
+.trio .ln{stroke:var(--fg);stroke-width:2;opacity:.3;transition:all .4s}
+.trio[data-mode="after"] .ln{stroke:var(--coral);stroke-width:7;opacity:1;stroke-dasharray:3 9;stroke-linecap:round;animation:talk 1.2s linear infinite}
+.trio[data-mode="before"] .ln.lead{stroke-width:7;opacity:1}
+@keyframes talk{to{stroke-dashoffset:-24}}
+.trio .nd{transition:all .4s;fill:var(--fg)}
+.trio[data-mode="before"] .nd.side{opacity:.45}
+.trio text{font:700 15px var(--label);letter-spacing:.1em;text-transform:uppercase;fill:var(--bg);text-anchor:middle}
+
+/* playlists */
+.covers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.covers{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}}
+.cover{position:relative;aspect-ratio:1;border:0;border-radius:6px;padding:12px;cursor:pointer;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:#f3f5ea;transition:transform .15s;box-shadow:0 2px 0 rgba(15,27,61,.25)}
+.cover:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.cover.sel{outline:4px solid #0f1b3d;outline-offset:3px}
+.cover b{font:900 1.12rem/1.04 var(--display);position:relative;z-index:1;text-wrap:balance}
+.cover span{font:600 .8rem var(--label);letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:1;margin-top:6px;opacity:.9}
+.cover::before,.cover::after{content:"";position:absolute}
+.c0{background:#0f1b3d}.c0::before{width:90%;aspect-ratio:1;border-radius:50%;background:#e9502f;top:-30%;right:-30%}
+.c1{background:#1c46c4}.c1::before{inset:0;background:repeating-linear-gradient(90deg,#f3f5ea 0 9%,#1c46c4 9% 10%);height:38%}.c1::after{top:0;left:6%;width:6%;height:24%;background:#0f1b3d;box-shadow:16px 0 0 #0f1b3d,48px 0 0 #0f1b3d,64px 0 0 #0f1b3d,80px 0 0 #0f1b3d}
+.c2{background:#101426}.c2::before{width:36%;aspect-ratio:1;border-radius:50%;background:#f3f5ea;top:10%;left:52%}.c2::after{width:36%;aspect-ratio:1;border-radius:50%;background:#101426;top:5%;left:62%}
+.c3{background:#0b5a46}.c3::before{top:8%;left:27%;width:46%;height:40%;background:#f4b41a;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.c4{background:#e9502f}.c4::before{width:120%;height:28%;background:#0f1b3d;top:8%;left:-10%;transform:rotate(-12deg)}
+.c5{background:#6b4a9c}.c5::before{inset:-20%;background:radial-gradient(circle at 60% 35%,#f4b41a 0 18%,transparent 18.5%),radial-gradient(circle at 60% 35%,transparent 0 30%,rgba(243,245,234,.5) 30% 31%,transparent 31.5%)}
+.c6{background:#3b4a5c}.c6::before{inset:0;background:repeating-linear-gradient(180deg,transparent 0 13px,rgba(243,245,234,.35) 13px 14.5px);height:40%}
+.pl{margin-top:26px;background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:clamp(18px,3.4vw,36px);display:grid;gap:18px}
+.pl-head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end}
+.pl-head h3{font-size:2rem;font-weight:900}
+.pl ol{list-style:none;margin:0;padding:0;columns:2 320px;column-gap:36px}
+.pl li{break-inside:avoid;border-bottom:1.5px solid var(--rule)}
+.pl li a{display:grid;grid-template-columns:2em 1fr auto;gap:8px;align-items:baseline;padding:10px 4px;color:var(--fg);text-decoration:none}
+.pl li a:hover{background:rgba(15,27,61,.1)}
+.pl li .n{font:700 .95rem var(--label);opacity:.6;font-variant-numeric:tabular-nums}
+.pl li b{font:600 1.04rem var(--display);display:block}
+.pl li small{font-size:.86rem;color:var(--fg-muted);display:block}
+.pl li .go{font:600 .82rem var(--label);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.spot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* quiz */
+.quiz{max-width:760px;background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:clamp(20px,3.6vw,40px);display:grid;gap:18px}
+.quiz .prog{display:flex;gap:5px}
+.quiz .prog i{flex:1;height:6px;border-radius:3px;background:var(--rule)}
+.quiz .prog i.ok{background:var(--green)}.quiz .prog i.no{background:var(--coral)}.quiz .prog i.cur{background:var(--fg)}
+.quiz h3{font-size:1.6rem;font-weight:900}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;text-align:left;color:var(--fg);background:transparent;border:2px solid var(--rule);border-radius:8px;padding:12px 14px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--fg)}
+.opts button.ok{background:var(--green);border-color:var(--green);color:var(--paper)}
+.opts button.no{background:var(--coral);border-color:var(--coral);color:#fff}
+.opts button:disabled{cursor:default}
+.score{font:900 clamp(3.4rem,9vw,5.5rem)/1 var(--display);color:var(--blue);font-variant-numeric:tabular-nums}
+
+footer{padding:48px 0;font-size:.92rem}
+footer .wrap{display:grid;gap:12px;max-width:820px;margin-left:auto;margin-right:auto}
+footer a{color:#f4b41a}
+
+@media (max-width:820px){
+  .hero-grid,.player,.pp,.life-card{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:380px}
+  .disc{max-width:300px}
+  .life-card{min-height:0}
+  .webrow,.trio{grid-template-columns:minmax(0,1fr)}
+  .axis button{width:16px;height:16px;margin-left:-8px;top:24px;border-width:2.5px}
+  .web{grid-template-columns:minmax(0,1fr);gap:16px}
+  .web svg.lines{display:none}
+  .web .col,.web .col.r{display:flex;flex-wrap:wrap;justify-items:start;text-align:left}
+  .web .col h3{width:100%}
+  .hub{width:auto;height:auto;border-radius:999px;padding:10px 20px;justify-self:start}
+  .brand{display:none}
+  .top nav{margin-left:0}
+}
+@media (max-width:520px){.q{min-height:0}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Everybody <em>Digs</em></a>
+    <nav aria-label="Sections">
+      <a href="#album">The album</a>
+      <a href="#peace-piece">Peace Piece</a>
+      <a href="#sound">The sound</a>
+      <a href="#life">The life</a>
+      <a href="#history">Jazz history</a>
+      <a href="#listen">Playlists</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero b-navy" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Riverside RLP 12-291 &middot; recorded 15 December 1958</p>
+    <h1>Everybody <em>Digs</em> <span class="nb">Bill Evans</span></h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lede">A study guide you can play. One day in a New York studio, the 51 years of life around it, and the two chords pianists still talk about.</p>
+        <div class="row" style="margin-top:26px">
+          <a class="btn hot" href="#peace-piece">Play Peace Piece yourself</a>
+          <a class="btn ghost" href="#listen">Go straight to the music</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 560 500" role="img" aria-label="Cut-paper illustration of a pianist in glasses bent low over a grand piano in front of a yellow spotlight">
+          <g class="rings" fill="none" stroke="#f4b41a" stroke-width="2">
+            <circle cx="300" cy="215" r="190"/><circle cx="300" cy="215" r="190"/><circle cx="300" cy="215" r="190"/>
+          </g>
+          <circle cx="300" cy="215" r="185" fill="#f4b41a"/>
+          <polygon points="262,318 548,138 548,318" fill="#1c46c4"/>
+          <line x1="468" y1="318" x2="494" y2="174" stroke="#060b20" stroke-width="5"/>
+          <rect x="212" y="314" width="340" height="48" rx="6" fill="#060b20"/>
+          <rect x="182" y="328" width="46" height="13" rx="2" fill="#f3f5ea"/>
+          <rect x="186" y="341" width="40" height="9" fill="#060b20"/>
+          <rect x="238" y="360" width="14" height="112" fill="#060b20"/>
+          <rect x="522" y="360" width="14" height="112" fill="#060b20"/>
+          <rect x="372" y="360" width="9" height="92" fill="#060b20"/>
+          <rect x="358" y="450" width="38" height="8" rx="3" fill="#f4b41a"/>
+          <rect x="14" y="472" width="540" height="6" fill="#f3f5ea" opacity=".3"/>
+          <rect x="52" y="390" width="112" height="14" rx="3" fill="#f3f5ea"/>
+          <rect x="64" y="404" width="8" height="68" fill="#f3f5ea"/>
+          <rect x="144" y="404" width="8" height="68" fill="#f3f5ea"/>
+          <path d="M112,380 L198,384 L206,458" fill="none" stroke="#b93a1d" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M192,456 h40 a9,9 0 0 1 9,9 v7 h-49z" fill="#060b20"/>
+          <path d="M82,392 C62,300 108,232 178,238 C208,241 216,262 204,284 C176,294 156,332 148,392 Z" fill="#e9502f"/>
+          <path d="M166,270 Q164,326 206,326" fill="none" stroke="#b93a1d" stroke-width="20" stroke-linecap="round"/>
+          <circle cx="212" cy="325" r="9" fill="#f3dcc6"/>
+          <g transform="rotate(42 226 262)">
+            <ellipse cx="226" cy="262" rx="27" ry="33" fill="#f3dcc6"/>
+            <path d="M199,262 a27,33 0 0 1 54,-6 q-26,-22 -54,6z" fill="#060b20"/>
+            <rect x="234" y="262" width="19" height="13" rx="3" fill="none" stroke="#060b20" stroke-width="3.5"/>
+            <line x1="234" y1="266" x2="204" y2="262" stroke="#060b20" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="sleeve-note">
+      <p class="eyebrow">The cover is four signed endorsements. Tap one to see who is talking.</p>
+      <p class="muted" style="font-size:.95rem">Evans, embarrassed, reportedly asked his producer: &ldquo;Why didn&rsquo;t you get one from my mother?&rdquo;</p>
+    </div>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<section id="album">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The album</p>
+      <h2>One day in December</h2>
+      <p class="lede">Evans had not made a record under his own name for 27 months. He told producer Orrin Keepnews he had nothing new to say. Then eight months in the Miles Davis sextet changed that. A few weeks after leaving Davis, worn out and newly confident, he walked into Reeves Sound Studios with bassist Sam Jones and drummer Philly Joe Jones and made the whole thing in a single day.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <p class="eyebrow" style="margin-bottom:10px">The running order. Tap any block.</p>
+    <div class="strip" id="strip" role="group" aria-label="Tracks in running order, sized by length"></div>
+    <div class="strip-key"><span><i style="background:var(--blue)"></i>Trio: piano, bass, drums</span><span><i style="background:var(--coral)"></i>Evans alone</span><span id="solo-share"></span></div>
+
+    <div class="player">
+      <div class="disc" id="disc">
+        <svg viewBox="0 0 400 400" role="img" aria-label="A vinyl record. Each groove band is one track.">
+          <circle cx="200" cy="200" r="198" fill="#07080d"/>
+          <g class="spin">
+            <g id="grooves"></g>
+            <path d="M200,200 L200,6 A194,194 0 0 1 262,16 Z" fill="#fff" opacity=".05"/>
+            <path d="M200,200 L200,394 A194,194 0 0 1 138,384 Z" fill="#fff" opacity=".05"/>
+            <circle id="label" cx="200" cy="200" r="64" fill="#f4b41a"/>
+            <text x="200" y="182" text-anchor="middle" style="font:700 13px var(--label);letter-spacing:.14em" fill="#0f1b3d">RIVERSIDE</text>
+            <text id="label-side" x="200" y="232" text-anchor="middle" style="font:900 22px var(--display)" fill="#0f1b3d">Side A</text>
+            <text x="200" y="250" text-anchor="middle" style="font:600 10px var(--label);letter-spacing:.14em" fill="#0f1b3d">33&#8531; RPM</text>
+          </g>
+          <circle cx="200" cy="200" r="5" fill="#07080d"/>
+        </svg>
+        <div class="sides" id="sides"></div>
+      </div>
+      <div>
+        <ol class="tracklist" id="tracklist"></ol>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="b-green" id="peace-piece">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Side B, track 2</p>
+      <h2>Peace Piece</h2>
+    </div>
+    <div class="pp">
+      <div class="prose">
+        <p class="lede">Evans sat down to record Leonard Bernstein&rsquo;s &ldquo;Some Other Time&rdquo;, started on its two-chord introduction, and never left it.</p>
+        <p>For almost seven minutes his left hand rocks between C major 7 and G9sus4. Over it the right hand moves from a lullaby to birdsong to notes that have no business in C major, and then finds its way home. One take, no rehearsal. He almost never performed it again.</p>
+        <p>A few months later the same rocking figure turns up as the opening of &ldquo;Flamenco Sketches&rdquo; on Miles Davis&rsquo;s <i>Kind of Blue</i>, with Evans at the piano.</p>
+        <ol class="steps">
+          <li><span><b>Start the left hand.</b> It loops a simplified version of the vamp by itself.</span></li>
+          <li><span><b>Play the white keys.</b> Click, drag, or use the keys <b>A S D F G H J K L</b> on your keyboard. Every white key fits. Leave space.</span></li>
+          <li><span><b>Go outside.</b> Switch on the black keys (W E T Y U O P) and do what Evans does in the middle section: let it turn strange, then come back.</span></li>
+        </ol>
+        <p><a class="sp" id="pp-spot" href="#" target="_blank" rel="noopener">Hear the real thing on Spotify &nearr;</a></p>
+      </div>
+      <div>
+        <div class="pond">
+          <canvas id="pp-canvas" aria-hidden="true"></canvas>
+          <div class="beats" id="pp-beats"><i></i><i></i><i></i><i></i></div>
+          <div class="pond-msg" id="pp-msg">Left hand resting</div>
+          <div class="chords">
+            <div class="chord" id="ch0"><b>Cmaj7</b><span>Bar 1 &middot; home</span></div>
+            <div class="chord" id="ch1"><b>G9sus4</b><span>Bar 2 &middot; hovering</span></div>
+          </div>
+        </div>
+        <div class="keys inside" id="pp-keys" aria-label="Right-hand keyboard"></div>
+        <div class="controls">
+          <div class="row">
+            <button class="btn hot" id="pp-start" type="button" aria-pressed="false">Start the left hand</button>
+            <button class="btn ghost sm" id="pp-auto" type="button" aria-pressed="false">Autopilot right hand</button>
+            <button class="btn ghost sm" id="pp-out" type="button" aria-pressed="false">Go outside</button>
+            <button class="btn ghost sm" id="pp-pedal" type="button" aria-pressed="true">Sustain pedal</button>
+          </div>
+          <label class="tempo" for="pp-tempo">Tempo
+            <input type="range" id="pp-tempo" min="44" max="84" value="60">
+            <output id="pp-bpm" for="pp-tempo">60 bpm</output>
+          </label>
+          <p class="muted" style="font-size:.9rem">The piano sound is synthesised in your browser. Turn your volume up and unmute your device.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sound">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Harmony lab</p>
+      <h2>Why it sounds like that</h2>
+      <p class="lede">Three ideas that jazz pianists borrowed for good. Press the buttons and listen to the difference. Yellow keys are the pianist, coral keys are the bass player.</p>
+    </div>
+    <div class="lab" id="lab"></div>
+  </div>
+</section>
+
+<section class="b-blue" id="life">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">1929 to 1980</p>
+      <h2>Fifty-one years</h2>
+      <p class="lede">A shy flute scholar from New Jersey becomes the most imitated pianist in jazz, and pays for it. Drag the slider, tap a dot or use the arrow keys.</p>
+    </div>
+    <div class="axis" id="axis"></div>
+    <div class="life-card" id="life-card" aria-live="polite"></div>
+    <div class="life-nav">
+      <button class="btn ghost sm" id="life-prev" type="button">Earlier</button>
+      <input type="range" id="life-range" min="0" max="1" value="0" aria-label="Move through his life">
+      <button class="btn ghost sm" id="life-next" type="button">Later</button>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Jazz history</p>
+      <h2>Where he fits</h2>
+      <p class="lede">Evans arrived after bebop had won and before rock took the money. He is the hinge between the piano of Bud Powell and nearly every jazz pianist since 1960. The yellow band is his lifetime. Tap a style to see how he met it.</p>
+    </div>
+    <div class="eras" id="eras"></div>
+    <div class="era-info" id="era-info" aria-live="polite"></div>
+
+    <div class="webrow">
+      <div>
+        <h3 class="sub">Who he heard, who heard him</h3>
+        <p class="muted" style="margin-bottom:22px">Tap a name.</p>
+        <div class="web" id="web"></div>
+      </div>
+      <div class="web-info" id="web-info" aria-live="polite"></div>
+    </div>
+    <div class="trio" id="trio" data-mode="before">
+      <div>
+        <h3 class="sub">What he did to the piano trio</h3>
+        <p id="trio-text" style="min-height:6.5em;max-width:60ch;margin-bottom:16px"></p>
+        <div class="row">
+          <button class="btn sm" type="button" data-trio="before" aria-pressed="true">Before 1959</button>
+          <button class="btn ghost sm" type="button" data-trio="after" aria-pressed="false">Evans, LaFaro, Motian</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 340 290" role="img" aria-label="Diagram of piano, bass and drums and who leads whom">
+        <line class="ln lead" x1="170" y1="62" x2="72" y2="226"/>
+        <line class="ln lead" x1="170" y1="62" x2="268" y2="226"/>
+        <line class="ln" x1="72" y1="226" x2="268" y2="226"/>
+        <circle class="nd" cx="170" cy="62" r="50"/><text x="170" y="67">Piano</text>
+        <circle class="nd side" cx="72" cy="226" r="50"/><text x="72" y="231">Bass</text>
+        <circle class="nd side" cx="268" cy="226" r="50"/><text x="268" y="231">Drums</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="b-sun" id="listen">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Recommended playlists</p>
+      <h2>Now go and listen</h2>
+      <p class="lede">Seven listening lists, each with a job. Pick a sleeve. Every track opens in Spotify.</p>
+    </div>
+    <div class="covers" id="covers"></div>
+    <div class="pl" id="pl" aria-live="polite"></div>
+    <div class="spot" id="spot"></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Quiz</p>
+      <h2>So, do you dig?</h2>
+    </div>
+    <div class="quiz" id="quiz-box"></div>
+  </div>
+</section>
+
+<footer class="b-navy">
+  <div class="wrap">
+    <p><b>About this page.</b> A fan-made study guide. It is not affiliated with the Bill Evans Estate, Riverside or Craft Recordings, or Spotify. The illustrations were drawn for this page. Track timings vary a little between editions. Spotify links open a search for the track, so you may need to pick the right version from the results.</p>
+    <p class="muted">Worth reading next: Peter Pettinger, <i>Bill Evans: How My Heart Sings</i> (Yale, 1998). Orrin Keepnews&rsquo;s original liner notes for the album. Evans&rsquo;s own essay &ldquo;Improvisation in Jazz&rdquo; on the back of <i>Kind of Blue</i>. The 1966 film <i>The Universal Mind of Bill Evans</i>.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; return e; };
+const sp = (q, kind) => "https://open.spotify.com/search/" + encodeURIComponent(q) + (kind ? "/" + kind : "");
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- audio engine: a small synthesised piano ---------- */
+const Snd = (() => {
+  let ctx = null, bus = null, verb = null;
+  function get() {
+    if (ctx) { if (ctx.state === "suspended") ctx.resume(); return ctx; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { ctx = new AC(); } catch (e) { return null; }
+    bus = ctx.createDynamicsCompressor();
+    const out = ctx.createGain(); out.gain.value = 0.9;
+    bus.connect(out); out.connect(ctx.destination);
+    verb = ctx.createConvolver();
+    const len = Math.floor(ctx.sampleRate * 2.6), buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = buf.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8); }
+    verb.buffer = buf;
+    const wet = ctx.createGain(); wet.gain.value = 0.22;
+    verb.connect(wet); wet.connect(bus);
+    return ctx;
+  }
+  function note(midi, when, vel = 0.6, dur = 3) {
+    const c = get(); if (!c) return;
+    const t = Math.max(c.currentTime + 0.005, when || 0);
+    const f = 440 * Math.pow(2, (midi - 69) / 12);
+    const g = c.createGain(), lp = c.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(Math.min(9000, f * 5 + 2400 * vel), t);
+    lp.frequency.exponentialRampToValueAtTime(Math.max(380, f * 1.6), t + dur * 0.7);
+    const peak = vel * (midi < 48 ? 0.34 : 0.26);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(peak * 0.38, t + 0.32);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    [[1, 1, "triangle"], [2, 0.42, "sine"], [3, 0.16, "sine"], [4, 0.07, "sine"]].forEach(([n, a, type]) => {
+      const o = c.createOscillator(), og = c.createGain();
+      o.type = type; o.frequency.value = f * n * (1 + 0.0003 * n * n); og.gain.value = a;
+      o.connect(og); og.connect(lp); o.start(t); o.stop(t + dur + 0.05);
+    });
+    lp.connect(g); g.connect(bus); g.connect(verb);
+  }
+  const later = (t, fn) => { const c = get(); setTimeout(fn, c ? Math.max(0, (t - c.currentTime) * 1000) : 0); };
+  return { get, note, later };
+})();
+
+/* ---------- keyboard component ---------- */
+const BLACK = new Set([1, 3, 6, 8, 10]);
+const NAMES = ["C", "C sharp", "D", "E flat", "E", "F", "F sharp", "G", "A flat", "A", "B flat", "B"];
+function buildKeys(box, lo, hi, play) {
+  $$(".key", box).forEach(k => k.remove());
+  let whites = 0; for (let m = lo; m <= hi; m++) if (!BLACK.has(m % 12)) whites++;
+  const w = 100 / whites; let wi = 0;
+  for (let m = lo; m <= hi; m++) {
+    const b = BLACK.has(m % 12);
+    const k = document.createElement(play ? "button" : "span");
+    k.className = "key " + (b ? "bk" : "wk"); k.dataset.m = m;
+    if (b) { k.style.left = (wi * w - w * 0.3) + "%"; k.style.width = (w * 0.6) + "%"; }
+    else { k.style.left = (wi * w) + "%"; k.style.width = w + "%"; wi++; }
+    if (play) { k.type = "button"; k.tabIndex = -1; k.setAttribute("aria-label", NAMES[m % 12] + " " + (Math.floor(m / 12) - 1)); }
+    box.appendChild(k);
+  }
+}
+const keyOf = (box, m) => box.querySelector('.key[data-m="' + m + '"]');
+function flash(box, m, ms = 420, cls = "on") { const k = keyOf(box, m); if (!k) return; k.classList.add(cls); setTimeout(() => k.classList.remove(cls), ms); }
+
+/* ---------- hero: the signed sleeve ---------- */
+const QUOTES = [
+  { who: "Miles Davis", font: "'Reenie Beanie'", size: "2.5rem", q: "I’ve sure learned a lot from Bill Evans. He plays the piano the way it should be played.",
+    back: "Trumpeter and bandleader. He hired Evans in April 1958, lost him in November, and called him back four months later to build <i>Kind of Blue</i> around his harmony." },
+  { who: "George Shearing", font: "'Homemade Apple'", size: "1.25rem", q: "Bill Evans is one of the most refreshing pianists I have heard in years.",
+    back: "London-born pianist and the popular face of the “locked hands” block-chord style, one of the sounds the young Evans soaked up." },
+  { who: "Ahmad Jamal", font: "'Nothing You Could Do'", size: "1.7rem", q: "I think Bill Evans is one of the finest.",
+    back: "Pittsburgh pianist whose trio made silence swing. His sense of space shaped Miles Davis’s taste, and so the band Evans walked into." },
+  { who: "Cannonball Adderley", font: "'Zeyada'", size: "2.1rem", q: "Bill Evans has rare originality and taste and the even rarer ability to make his conception of a number seem the definitive way to play it.",
+    back: "Alto saxophonist and Evans’s bandmate in the Davis sextet. Five months earlier Evans, Sam Jones and Philly Joe Jones had been the rhythm section on his album <i>Portrait of Cannonball</i>." }
+];
+(function hero() {
+  const box = $("#quotes");
+  QUOTES.forEach(d => {
+    const b = el("button", { class: "q", type: "button", "aria-pressed": "false" },
+      `<blockquote>“${d.q}”</blockquote><p class="back">${d.back}</p><span class="sig" style="font-family:${d.font},cursive;font-size:${d.size}">${d.who}</span><span class="who">${d.who}</span>`);
+    b.addEventListener("click", () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"));
+    box.appendChild(b);
+  });
+  const you = el("div", { class: "q you" },
+    `<label for="sign-line">Add your own endorsement</label>
+     <input id="sign-line" maxlength="90" placeholder="What do you dig about him?" autocomplete="off">
+     <input id="sign-name" maxlength="28" placeholder="Sign your name" autocomplete="off">
+     <span class="sig" id="sign-sig" style="font-family:'Homemade Apple',cursive;font-size:1.25rem"></span>`);
+  box.appendChild(you);
+  const line = $("#sign-line"), name = $("#sign-name"), sig = $("#sign-sig");
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem("edbe-sign-v1") || "{}") || {}; } catch (e) {}
+  line.value = saved.line || ""; name.value = saved.name || "";
+  const upd = () => { sig.textContent = name.value.trim(); try { localStorage.setItem("edbe-sign-v1", JSON.stringify({ line: line.value, name: name.value })); } catch (e) {} };
+  line.addEventListener("input", upd); name.addEventListener("input", upd); sig.textContent = name.value.trim();
+})();
+
+/* ---------- the album ---------- */
+const TRACKS = [
+  { side: "A", n: 1, t: "Minority", by: "Gigi Gryce", len: "5:22", solo: false,
+    story: "The record opens at a run. Gryce’s minor-key tune was a hard-bop favourite, and Evans uses it to prove something to anyone who thought he only played pretty.",
+    ear: "The long single-note lines in the right hand, and the exchanges with Philly Joe Jones near the end." },
+  { side: "A", n: 2, t: "Young and Foolish", by: "Albert Hague, Arnold B. Horwitt", len: "5:54", solo: false,
+    story: "A show tune from the 1955 musical <i>Plain and Fancy</i>, slowed almost to a standstill. This is the first great Evans ballad on record, and the template for hundreds after it.",
+    ear: "How long he lets each chord ring before moving. The melody is always the loudest note in his hand." },
+  { side: "A", n: 3, t: "Lucky to Be Me", by: "Leonard Bernstein, Betty Comden, Adolph Green", len: "3:41", solo: true,
+    story: "Bernstein’s song from <i>On the Town</i>, played alone. Evans drifts in and out of tempo as if he were working the song out for himself.",
+    ear: "No bass, no drums, and no hurry. The pauses are part of the tune." },
+  { side: "A", n: 4, t: "Night and Day", by: "Cole Porter", len: "7:35", solo: false,
+    story: "The longest track and the one that swings hardest. Philly Joe Jones had been Miles Davis’s drummer through the mid-fifties, and here he gets room to stretch.",
+    ear: "The drums drive the band. Evans stays crisp and percussive, closer to bebop than to the ballads either side." },
+  { side: "A", n: 5, t: "Epilogue", by: "Bill Evans", len: "0:41", solo: true,
+    story: "Forty-one seconds of open, bell-like chords that close the side. Evans wrote very little for this album, and this fragment is half of it.",
+    ear: "The hollow sound of stacked fourths and fifths. It hints at where his harmony was heading." },
+  { side: "B", n: 1, t: "Tenderly", by: "Walter Gross, Jack Lawrence", len: "3:33", solo: false,
+    story: "Usually sung slowly. Evans turns it into a light, swinging waltz, a metre he would keep coming back to for the rest of his life.",
+    ear: "Count it: one two three, one two three. Then notice how often he plays across the bar line." },
+  { side: "B", n: 2, t: "Peace Piece", by: "Bill Evans", len: "6:44", solo: true,
+    story: "The reason this album is famous. An improvisation over two chords borrowed from the introduction to “Some Other Time”. It starts as a lullaby and wanders a long way out.",
+    ear: "Around the middle the right hand starts playing notes far outside the key while the left hand never changes. People compare it to Satie and to Chopin’s Berceuse." },
+  { side: "B", n: 3, t: "What Is There to Say?", by: "Vernon Duke, E. Y. Harburg", len: "4:54", solo: false,
+    story: "A 1934 standard taken as a relaxed ballad. After the stillness of Peace Piece, the trio brings the temperature back up gently.",
+    ear: "Sam Jones’s bass. Big, round, right in the centre of the beat." },
+  { side: "B", n: 4, t: "Oleo", by: "Sonny Rollins", len: "4:09", solo: false,
+    story: "Rollins’s bebop line on the chords of “I Got Rhythm”. Evans plays it lean, with long linear phrases that owe something to Lennie Tristano.",
+    ear: "How little the left hand does. For long stretches the right-hand line carries the harmony alone." },
+  { side: "B", n: 5, t: "Epilogue (reprise)", by: "Bill Evans", len: "0:41", solo: true,
+    story: "The same miniature closes side B. A curtain falling twice.",
+    ear: "After Oleo, it sounds like a different instrument." },
+  { side: "Bonus", n: 1, t: "Some Other Time", by: "Leonard Bernstein, Betty Comden, Adolph Green", len: "6:10", solo: true,
+    story: "The song he had actually meant to record. It stayed in the vault for years and now appears on most reissues. Same two chords, with the tune on top.",
+    ear: "Play it straight after Peace Piece. You are hearing the question after the answer." }
+];
+const secs = s => { const [m, x] = s.split(":").map(Number); return m * 60 + x; };
+(function album() {
+  const lp = TRACKS.filter(t => t.side !== "Bonus");
+  const total = lp.reduce((a, t) => a + secs(t.len), 0), solo = lp.filter(t => t.solo).reduce((a, t) => a + secs(t.len), 0);
+  $("#stats").innerHTML = [["1", "day in the studio"], ["3", "musicians"], ["10", "tracks on the LP"], ["27", "months since his debut album"], [Math.round(total / 60), "minutes of music"]]
+    .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#solo-share").textContent = `About ${Math.round(solo / total * 100)}% of the LP is one man alone at the piano.`;
+  const strip = $("#strip");
+  lp.forEach(t => {
+    const b = el("button", { type: "button", class: t.solo ? "solo" : "trio", title: t.t + " (" + t.len + ")", "aria-label": `Side ${t.side}, track ${t.n}: ${t.t}, ${t.len}, ${t.solo ? "solo" : "trio"}` });
+    b.style.flex = secs(t.len) + " 1 0"; b.addEventListener("click", () => select(TRACKS.indexOf(t))); strip.appendChild(b);
+  });
+  const sides = $("#sides");
+  ["A", "B", "Bonus"].forEach(s => { const b = el("button", { type: "button", class: "btn sm ghost", "data-side": s, "aria-pressed": "false" }, s === "Bonus" ? "Bonus track" : "Side " + s); b.addEventListener("click", () => select(TRACKS.findIndex(t => t.side === s))); sides.appendChild(b); });
+  let cur = -1;
+  function drawSide(side) {
+    const list = TRACKS.filter(t => t.side === side), tot = list.reduce((a, t) => a + secs(t.len), 0);
+    const R0 = 188, R1 = side === "Bonus" ? 130 : 78; let acc = 0;
+    $("#grooves").innerHTML = list.map(t => {
+      const a = R0 - (R0 - R1) * (acc / tot); acc += secs(t.len); const b = R0 - (R0 - R1) * (acc / tot);
+      return `<circle class="groove" data-i="${TRACKS.indexOf(t)}" cx="200" cy="200" r="${((a + b) / 2).toFixed(1)}" stroke-width="${Math.max(2, a - b - 3).toFixed(1)}"><title>${t.t}</title></circle>`;
+    }).join("");
+    $$("#grooves .groove").forEach(g => g.addEventListener("click", () => select(+g.dataset.i)));
+    $("#label").setAttribute("fill", side === "A" ? "#f4b41a" : side === "B" ? "#e9502f" : "#f3f5ea");
+    $("#label-side").textContent = side === "Bonus" ? "Bonus" : "Side " + side;
+    $("#tracklist").innerHTML = list.map(t => `<li><button type="button" data-i="${TRACKS.indexOf(t)}"><span class="n">${t.side === "Bonus" ? "+" : t.side + t.n}</span><span class="t">${t.t}</span><span class="tag ${t.solo ? "solo" : "trio"}">${t.solo ? "Solo" : "Trio"}</span><span class="d">${t.len}</span></button></li>`).join("");
+    $$("#tracklist button").forEach(b => b.addEventListener("click", () => select(+b.dataset.i)));
+    $$("#sides button").forEach(b => b.setAttribute("aria-pressed", b.dataset.side === side ? "true" : "false"));
+  }
+  function select(i, quiet) {
+    const t = TRACKS[i], prev = TRACKS[cur];
+    if (!prev || prev.side !== t.side) drawSide(t.side);
+    cur = i;
+    $$("#grooves .groove").forEach(g => g.classList.toggle("sel", +g.dataset.i === i));
+    $$("#tracklist button").forEach(b => b.classList.toggle("sel", +b.dataset.i === i));
+    $$("#strip button").forEach((b, k) => b.classList.toggle("sel", k === i));
+    $("#detail").innerHTML = `<div class="row"><span class="tag ${t.solo ? "solo" : "trio"}">${t.solo ? "Evans alone" : "Evans, Sam Jones, Philly Joe Jones"}</span><span class="tag">${t.side === "Bonus" ? "Bonus track" : "Side " + t.side + ", track " + t.n}</span><span class="tag">${t.len}</span></div>
+      <h3>${t.t}</h3><p class="muted">Written by ${t.by}</p>
+      <dl><div><dt>The story</dt><dd>${t.story}</dd></div><div><dt>Listen for</dt><dd>${t.ear}</dd></div></dl>
+      <p><a class="sp" href="${sp(t.t.replace(" (reprise)", "") + " Everybody Digs Bill Evans")}" target="_blank" rel="noopener">Play this track on Spotify &nearr;</a></p>`;
+    if (!quiet) { const d = $("#disc"); d.classList.remove("go"); void d.offsetWidth; d.classList.add("go"); }
+  }
+  select(6, true);
+})();
+
+/* ---------- Peace Piece ---------- */
+(function peace() {
+  $("#pp-spot").href = sp("Peace Piece Bill Evans");
+  const box = $("#pp-keys"), cv = $("#pp-canvas"), g = cv.getContext("2d");
+  const narrow = matchMedia("(max-width: 620px)");
+  let lo = 60, hi = 88;
+  const P = { on: false, bpm: 60, step: 0, next: 0, timer: 0, out: false, auto: false, pedal: true, armed: false, walk: 4, rest: 0 };
+  function build() { lo = narrow.matches ? 72 : 60; buildKeys(box, lo, hi, true); }
+  build(); narrow.addEventListener("change", build);
+
+  /* ripples */
+  let rip = [], raf = 0, W = 0, H = 0;
+  function size() { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(); }
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    if (!rip.length) { g.strokeStyle = "rgba(240,246,234,.12)"; g.lineWidth = 1.5; [30, 62, 96].forEach(r => { g.beginPath(); g.arc(W * 0.5, H * 0.42, r, 0, 7); g.stroke(); }); return; }
+    rip = rip.filter(r => r.a > 0.01);
+    rip.forEach(r => { g.strokeStyle = `rgba(${r.c},${r.a})`; g.lineWidth = r.w; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 7); g.stroke(); r.r += r.v; r.a *= 0.972; });
+    raf = rip.length ? requestAnimationFrame(draw) : 0;
+  }
+  function ripple(m, big) {
+    if (reduced && !big) return;
+    const x = big ? W * (0.2 + Math.random() * 0.1) : W * (0.08 + 0.84 * (m - 60) / 28);
+    rip.push({ x, y: H * (big ? 0.45 : 0.18 + Math.random() * 0.38), r: big ? 10 : 4, v: big ? 0.9 : 1.3, a: big ? 0.35 : 0.9, w: big ? 2 : 2.5, c: big ? "240,246,234" : (BLACK.has(m % 12) ? "233,80,47" : "244,180,26") });
+    if (!raf) raf = requestAnimationFrame(draw);
+  }
+  new ResizeObserver(size).observe(cv);
+
+  function hit(m, vel = 0.62, when = 0) {
+    Snd.note(m, when, vel, P.pedal ? 4.2 : 1.4);
+    const show = () => { flash(box, m, 380); ripple(m); };
+    when ? Snd.later(when, show) : show();
+  }
+  const LH = [
+    { 0: [[36, 0.6]], 2: [[43, 0.42]], 4: [[52, 0.34], [59, 0.38]] },
+    { 0: [[31, 0.5], [43, 0.4]], 2: [[50, 0.4]], 4: [[53, 0.32], [57, 0.32], [60, 0.36]] }
+  ];
+  function stepAt(s, t) {
+    const bar = s < 8 ? 0 : 1, p = s % 8;
+    (LH[bar][p] || []).forEach(([m, v], i) => Snd.note(m, t + i * 0.035, v, 4.6));
+    if (p === 0) Snd.later(t, () => { $("#ch0").classList.toggle("on", bar === 0); $("#ch1").classList.toggle("on", bar === 1); ripple(0, true); });
+    if (p % 2 === 0) Snd.later(t, () => $$("#pp-beats i").forEach((d, k) => d.classList.toggle("on", P.on && k === p / 2)));
+    if (P.auto) autopilot(s, t);
+  }
+  function autopilot(s, t) {
+    if (P.rest > 0) { P.rest--; return; }
+    if (Math.random() < 0.38) { P.rest = Math.random() < 0.3 ? 3 : 0; return; }
+    const pool = []; for (let m = Math.max(lo, 67); m <= hi; m++) if (!BLACK.has(m % 12) || (P.out && Math.random() < 0.5)) pool.push(m);
+    P.walk = Math.max(0, Math.min(pool.length - 1, P.walk + [-2, -1, -1, 1, 1, 2, 3, -3][Math.floor(Math.random() * 8)]));
+    hit(pool[P.walk], 0.34 + Math.random() * 0.26, t + (Math.random() < 0.25 ? 0.5 * 30 / P.bpm : 0));
+    if (Math.random() < 0.3) P.rest = 1 + Math.floor(Math.random() * 3);
+  }
+  function tick() { const c = Snd.get(); if (!c) return; while (P.next < c.currentTime + 0.15) { stepAt(P.step, P.next); P.next += 30 / P.bpm; P.step = (P.step + 1) % 16; } }
+  function setOn(on) {
+    const c = Snd.get();
+    if (!c) { $("#pp-msg").textContent = "This browser cannot play audio"; return; }
+    P.on = on; P.armed = true; clearInterval(P.timer);
+    if (on) { P.step = 0; P.next = c.currentTime + 0.1; P.timer = setInterval(tick, 25); tick(); }
+    else { $$("#pp-beats i,.chord").forEach(d => d.classList.remove("on")); }
+    const b = $("#pp-start"); b.setAttribute("aria-pressed", on); b.textContent = on ? "Stop the left hand" : "Start the left hand";
+    $("#pp-msg").textContent = on ? "Left hand playing" : "Left hand resting";
+  }
+  $("#pp-start").addEventListener("click", () => setOn(!P.on));
+  const toggle = (id, key, fn) => $(id).addEventListener("click", e => { P[key] = !P[key]; e.currentTarget.setAttribute("aria-pressed", P[key]); if (fn) fn(); });
+  toggle("#pp-auto", "auto", () => { if (P.auto && !P.on) setOn(true); });
+  toggle("#pp-out", "out", () => box.classList.toggle("inside", !P.out));
+  toggle("#pp-pedal", "pedal");
+  $("#pp-tempo").addEventListener("input", e => { P.bpm = +e.target.value; $("#pp-bpm").textContent = P.bpm + " bpm"; });
+
+  /* pointer: click, drag and touch-slide across keys */
+  const last = new Map(), down = new Set();
+  function at(e) { const k = document.elementFromPoint(e.clientX, e.clientY); return k && k.classList.contains("key") && box.contains(k) ? k : null; }
+  function press(e) { const k = at(e); if (!k) return; const m = +k.dataset.m; if (last.get(e.pointerId) === m) return; if (BLACK.has(m % 12) && !P.out) return; last.set(e.pointerId, m); P.armed = true; hit(m); }
+  box.addEventListener("pointerdown", e => { e.preventDefault(); try { box.setPointerCapture(e.pointerId); } catch (x) {} down.add(e.pointerId); last.delete(e.pointerId); press(e); });
+  box.addEventListener("pointermove", e => { if (down.has(e.pointerId)) press(e); });
+  const up = e => { last.delete(e.pointerId); down.delete(e.pointerId); };
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+
+  /* computer keyboard */
+  const WK = { a: 72, s: 74, d: 76, f: 77, g: 79, h: 81, j: 83, k: 84, l: 86, ";": 88 }, BK = { w: 73, e: 75, t: 78, y: 80, u: 82, o: 85, p: 87 };
+  document.addEventListener("keydown", e => {
+    if (!P.armed || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (WK[k]) hit(WK[k]); else if (BK[k] && P.out) hit(BK[k]);
+  });
+  /* stop when the section is far off screen so the vamp does not follow you around forever */
+  new IntersectionObserver(es => { if (!es[0].isIntersecting && P.on) setOn(false); }, { rootMargin: "600px" }).observe($("#peace-piece"));
+})();
+
+/* ---------- harmony lab ---------- */
+const LAB = [
+  { h: "Drop the root", p: "A textbook chord puts the root at the bottom. So does the bass player, and the two get in each other’s way. Evans left the root out and voiced the chord from its third. The pianist floats, and the bassist is free to move.",
+    opts: [{ l: "Textbook", steps: [{ n: [48, 52, 55, 59], b: [36], name: "C major 7, root on the bottom" }] },
+           { l: "Evans", steps: [{ n: [52, 55, 59, 62], b: [36], name: "C major 9, rootless: 3, 5, 7, 9" }] }] },
+  { h: "Move one finger", p: "Jazz runs on the two-five-one progression. Played as textbook blocks, the hand jumps around. In Evans’s voicings the chords melt into each other. Between the first two, a single note moves by a single step.",
+    opts: [{ l: "Blocks", steps: [{ n: [50, 53, 57, 60], b: [38], name: "D minor 7" }, { n: [55, 59, 62, 65], b: [43], name: "G7" }, { n: [48, 52, 55, 59], b: [36], name: "C major 7" }] },
+           { l: "Evans", steps: [{ n: [53, 57, 60, 64], b: [38], name: "D minor 9" }, { n: [53, 57, 59, 64], b: [43], name: "G13: only C moved, down to B" }, { n: [52, 55, 59, 62], b: [36], name: "C major 9" }] }] },
+  { h: "Stack fourths", p: "On “So What”, the opening track of <i>Kind of Blue</i>, Evans answers the bass with two chords built from fourths with a third on top. It sounds open and unresolved, and it became the sound of modal jazz.",
+    opts: [{ l: "In thirds", steps: [{ n: [52, 55, 59, 62], b: [], name: "E minor 7, stacked thirds" }, { n: [50, 53, 57, 60], b: [], name: "D minor 7, stacked thirds" }] },
+           { l: "So What", steps: [{ n: [52, 57, 62, 67, 71], b: [], name: "Three fourths and a third" }, { n: [50, 55, 60, 65, 69], b: [], name: "The same shape, a step down" }] }] }
+];
+(function lab() {
+  const box = $("#lab");
+  LAB.forEach((c, ci) => {
+    const card = el("div", { class: "card" }, `<h3>${c.h}</h3><p>${c.p}</p><div class="keys mini" aria-hidden="true"></div><p class="now" aria-live="polite">Press a button</p><div class="row">${c.opts.map((o, i) => `<button type="button" class="btn sm ${i ? "hot" : "ghost"}" data-o="${i}">Play: ${o.l}</button>`).join("")}</div>`);
+    box.appendChild(card);
+    const keys = $(".keys", card), now = $(".now", card); buildKeys(keys, 36, 72, false);
+    let run = 0;
+    const show = st => { $$(".key", keys).forEach(k => k.classList.remove("on", "bass")); st.n.forEach(m => keyOf(keys, m).classList.add("on")); st.b.forEach(m => keyOf(keys, m).classList.add("bass")); now.textContent = st.name; };
+    show(c.opts[1].steps[0]); now.textContent = "Showing: " + c.opts[1].steps[0].name;
+    $$("button", card).forEach(b => b.addEventListener("click", () => {
+      const ctx = Snd.get(), steps = c.opts[+b.dataset.o].steps, id = ++run, gap = steps.length > 1 ? 1.35 : 0;
+      steps.forEach((st, k) => {
+        const t = (ctx ? ctx.currentTime : 0) + 0.06 + k * gap;
+        st.b.forEach(m => Snd.note(m, t, 0.6, 2.6));
+        st.n.forEach((m, j) => Snd.note(m, t + j * 0.022, j === st.n.length - 1 ? 0.6 : 0.42, 2.8));
+        setTimeout(() => { if (id === run) show(st); }, k * gap * 1000);
+      });
+      if (!ctx) now.textContent = "This browser cannot play audio";
+    }));
+  });
+})();
+
+/* ---------- life ---------- */
+const LIFE = [
+  { y: 1929, lab: "1929", chap: "Childhood", h: "Plainfield, New Jersey", p: "William John Evans is born on 16 August to Harry, of Welsh descent, and Mary, whose family were Rusyn immigrants. He follows his older brother, Harry Jr., to the piano and starts lessons at about six. Violin, flute and piccolo come later. He learns to sight-read almost anything put in front of him.", hear: ["Waltz for Debby, written for Harry Jr.’s daughter", "Waltz for Debby Bill Evans"] },
+  { y: 1946, lab: "1946", chap: "Apprenticeship", h: "A flute scholarship in Louisiana", p: "He goes to Southeastern Louisiana College on a music scholarship, studies classical piano and plays in every dance band going. He graduates in 1950 after performing Beethoven’s third piano concerto. He always called these the happiest years of his life.", hear: ["Very Early, a tune he wrote as a student", "Very Early Bill Evans"] },
+  { y: 1951, lab: "1951", chap: "Apprenticeship", h: "The army years", p: "Drafted, he spends three years in the Fifth Army Band near Chicago playing flute, piccolo and piano. Criticism of his playing there shook him badly. After his discharge in 1954 he spends a year at his parents’ house doing little but practising.", hear: ["Five, an early original", "Five Bill Evans New Jazz Conceptions"] },
+  { y: 1955, lab: "1955", chap: "Apprenticeship", h: "New York", p: "He moves to Manhattan, studies composition at Mannes College of Music, and takes any gig he can get. Clarinettist Tony Scott hires him. Composer George Russell, sceptical of the quiet man in glasses, hears him play and starts writing features for him.", hear: ["Concerto for Billy the Kid, with George Russell", "Concerto for Billy the Kid George Russell"] },
+  { y: 1956, lab: "1956", chap: "Apprenticeship", h: "A debut nobody bought", p: "Guitarist Mundell Lowe plays a tape of Evans down the phone to Riverside Records. The label signs him and records <i>New Jazz Conceptions</i>. It gets fine reviews and sells about 800 copies in its first year. Evans decides he is not ready to make another.", hear: ["The first, solo Waltz for Debby", "Waltz for Debby New Jazz Conceptions"] },
+  { y: 1958, lab: "1958", chap: "Breakthrough", h: "Miles, and then this album", p: "In April Miles Davis hires him. Evans is the only white musician in the most famous band in jazz, and some audiences let him know it. The touring and a new heroin habit wear him down, and he leaves in November. On 15 December he records <i>Everybody Digs Bill Evans</i>.", hear: ["On Green Dolphin Street, with the Davis sextet", "On Green Dolphin Street Miles Davis 1958"] },
+  { y: 1959, lab: "1959", chap: "Breakthrough", h: "Kind of Blue, and a trio of his own", p: "Davis calls him back for two sessions in March and April. The result is the best-selling jazz album ever made, and Evans writes its liner notes, comparing the music to Japanese ink painting. By the end of the year he has found bassist Scott LaFaro and drummer Paul Motian. In December they record <i>Portrait in Jazz</i>.", hear: ["Blue in Green, from Kind of Blue", "Blue in Green Miles Davis"] },
+  { y: 1961, lab: "1961", chap: "First trio", h: "The Village Vanguard, and ten days later", p: "On Sunday 25 June the trio is recorded live at the Village Vanguard in New York. The tapes become two of the most loved albums in jazz. On 6 July Scott LaFaro dies in a car accident, aged 25. Evans stops playing in public for months and does not record with a trio again for almost a year.", hear: ["Gloria’s Step, written by LaFaro", "Gloria's Step Bill Evans Trio Village Vanguard"] },
+  { y: 1963, lab: "1963", chap: "Middle years", h: "Conversations with himself", p: "Back at work with bassist Chuck Israels, he also records <i>Undercurrent</i> with guitarist Jim Hall. Then, for Verve, he overdubs three pianos on top of each other. <i>Conversations with Myself</i> wins him his first Grammy. Six more follow.", hear: ["Skating in Central Park, with Jim Hall", "Skating in Central Park Bill Evans Jim Hall"] },
+  { y: 1966, lab: "1966", chap: "Middle years", h: "Eddie Gómez joins", p: "A 21-year-old Puerto Rican bassist sits in and stays eleven years, the longest partnership of Evans’s life. The same year his father dies and he plays a solo suite in his memory at New York’s Town Hall.", hear: ["Turn Out the Stars", "Turn Out the Stars Bill Evans"] },
+  { y: 1968, lab: "1968", chap: "Middle years", h: "Montreux", p: "With Gómez and a young Jack DeJohnette on drums he plays the Montreux Jazz Festival in Switzerland. The live album, with the Château de Chillon on its cover, wins a Grammy and finds him a new, younger audience in Europe.", hear: ["One for Helen, live at Montreux", "One for Helen Bill Evans Montreux"] },
+  { y: 1973, lab: "1973", chap: "Middle years", h: "Loss and a new family", p: "Evans had switched from heroin to methadone a few years earlier. In 1973 he leaves Ellaine Schultz, his partner of twelve years, for Nenette Zazzara. Ellaine takes her own life. He marries Nenette that summer, and their son Evan is born in 1975, the year he records the first of two duo albums with Tony Bennett.", hear: ["Young and Foolish, with Tony Bennett", "Young and Foolish Tony Bennett Bill Evans"] },
+  { y: 1977, lab: "1977", chap: "Last years", h: "You Must Believe in Spring", p: "His last sessions with Gómez produce an album of quiet farewells, including a waltz for Ellaine and a piece for his brother. He holds it back. It is released after his death and is now ranked with his best work.", hear: ["B Minor Waltz (For Ellaine)", "B Minor Waltz For Ellaine Bill Evans"] },
+  { y: 1979, lab: "1979", chap: "Last years", h: "The last trio", p: "His brother Harry dies by suicide in April. Evans, now using cocaine, pours everything into a new trio with bassist Marc Johnson and drummer Joe LaBarbera. He says it is the best group he has had since LaFaro and Motian, and he plays with a force that startles old listeners.", hear: ["My Romance, live in Paris", "My Romance Bill Evans Paris Concert"] },
+  { y: 1980, lab: "1980", chap: "Last years", h: "15 September", p: "After a run at Keystone Korner in San Francisco he comes home too ill to finish a week at Fat Tuesday’s in New York. He dies at Mount Sinai Hospital at 51, of a bleeding ulcer, cirrhosis and pneumonia. His friend Gene Lees called it the longest suicide in history.", hear: ["We Will Meet Again (For Harry)", "We Will Meet Again Bill Evans"] }
+];
+(function life() {
+  const axis = $("#axis"), card = $("#life-card"), range = $("#life-range");
+  const pos = y => (y - 1929) / 51 * 100;
+  LIFE.forEach((e, i) => { const b = el("button", { type: "button", "aria-label": e.lab + ": " + e.h, title: e.lab }); b.style.left = pos(e.y) + "%"; b.addEventListener("click", () => go(i)); axis.appendChild(b); });
+  [[1929, "l"], [1940, ""], [1950, ""], [1960, ""], [1970, ""], [1980, "r"]].forEach(([y, c]) => { const s = el("span", { class: "yr " + c }, y); s.style.left = pos(y) + "%"; axis.appendChild(s); });
+  range.max = LIFE.length - 1; let cur = 0;
+  function go(i) {
+    cur = Math.max(0, Math.min(LIFE.length - 1, i)); const e = LIFE[cur];
+    $$("button", axis).forEach((b, k) => b.classList.toggle("sel", k === cur)); range.value = cur;
+    const age = e.y - 1929;
+    card.innerHTML = `<div><div class="big">${e.lab}</div><div class="age">${age === 0 ? "Born" : age === 51 ? "Age 51" : "Age " + (age - 1) + " to " + age}</div><div class="chap"><span class="tag">${e.chap}</span></div></div>
+      <div class="body"><h3>${e.h}</h3><p>${e.p}</p><p><a class="sp" href="${sp(e.hear[1])}" target="_blank" rel="noopener">Soundtrack: ${e.hear[0]} &nearr;</a></p></div>`;
+    $("#life-prev").disabled = cur === 0; $("#life-next").disabled = cur === LIFE.length - 1;
+  }
+  range.addEventListener("input", () => go(+range.value));
+  $("#life-prev").addEventListener("click", () => go(cur - 1)); $("#life-next").addEventListener("click", () => go(cur + 1));
+  $("#life").addEventListener("keydown", e => { if (e.target === range) return; if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
+  go(5);
+})();
+
+/* ---------- jazz history ---------- */
+const ERAS = [
+  { n: "Ragtime and stride", a: 1897, b: 1930, who: "Scott Joplin, James P. Johnson, Fats Waller", p: "The piano as a one-man band. The left hand strides between bass notes and chords while the right hand dazzles. Evans’s left hand does almost the opposite: it stays in the middle of the keyboard and whispers." },
+  { n: "Swing", a: 1930, b: 1945, who: "Teddy Wilson, Art Tatum, Nat King Cole", p: "Big bands and elegant small groups. The teenage Evans played this music for dancers in New Jersey. He never stopped admiring Nat King Cole, whose light, exact touch you can hear in his own." },
+  { n: "Bebop", a: 1940, b: 1955, who: "Charlie Parker, Dizzy Gillespie, Bud Powell", p: "Fast, dense and virtuosic. Bud Powell turned the piano into a horn, all right-hand line. Evans named Powell as his deepest influence and learned his language first. “Oleo” on this album is his bebop report card." },
+  { n: "Cool", a: 1949, b: 1960, who: "Lennie Tristano, Dave Brubeck, Miles Davis’s nonet", p: "Softer attack, longer lines, classical colours. Evans is often filed here because he plays quietly. It undersells him. The surface is calm, but the rhythm underneath is restless and the harmony is new." },
+  { n: "Hard bop", a: 1954, b: 1965, who: "Horace Silver, Art Blakey, Cannonball Adderley", p: "Bebop with blues and gospel put back in. This is the world of Sam Jones and Philly Joe Jones, his partners on the album. “Minority” and “Night and Day” show he could hold his own in it." },
+  { n: "Modal jazz", a: 1958, b: 1968, who: "George Russell, Miles Davis, John Coltrane", p: "Stay on one scale for a long time instead of racing through chord changes. “Peace Piece”, recorded in December 1958, is modal jazz three months before <i>Kind of Blue</i>. Evans is at the piano for both. This is where he changes history." },
+  { n: "Free jazz", a: 1959, b: 1970, who: "Ornette Coleman, Cecil Taylor", p: "No fixed chords, sometimes no fixed pulse. Evans kept his songs, but his trio’s loose three-way conversation is a quiet cousin of the same idea. His bassist Scott LaFaro played on Ornette Coleman’s <i>Free Jazz</i> in 1960." },
+  { n: "Fusion", a: 1969, b: 1980, who: "Herbie Hancock, Chick Corea, Weather Report", p: "Jazz plugs in. Evans tried an electric piano on a couple of albums and went back to the grand. The irony is that fusion’s keyboard stars, Hancock, Corea and Jarrett, all learned their harmony from him." },
+  { n: "Chamber jazz and after", a: 1970, b: 1995, right: true, who: "Keith Jarrett, the ECM label, Brad Mehldau, Fred Hersch", p: "Spacious, acoustic, introspective, recorded like classical music. Almost every piano trio since owes its balance of three equal voices to the group Evans led from 1959 to 1961." }
+];
+(function eras() {
+  const box = $("#eras"), A = 1895, B = 1996, x = y => (y - A) / (B - A) * 100;
+  const ticks = el("div", { class: "ticks" }); [1900, 1920, 1940, 1960, 1980].forEach(y => { const s = el("span", {}, y); s.style.left = x(y) + "%"; ticks.appendChild(s); }); box.appendChild(ticks);
+  const band = el("div", { class: "life-band", title: "Bill Evans, 1929 to 1980" }); band.style.left = x(1929) + "%"; band.style.width = (x(1980) - x(1929)) + "%"; box.appendChild(band);
+  const line = el("div", { class: "album-line" }, "<span>1958: this album</span>"); line.style.left = x(1958.95) + "%"; box.appendChild(line);
+  ERAS.forEach((e, i) => {
+    const row = el("div", { class: "era" }), nm = el("span", { class: "nm" }, e.n), b = el("button", { type: "button", "aria-label": `${e.n}, about ${e.a} to ${e.b}` });
+    b.style.left = x(e.a) + "%"; b.style.width = (x(e.b) - x(e.a)) + "%";
+    if (e.right) nm.style.right = (100 - x(e.b)) + "%"; else nm.style.left = x(e.a) + "%";
+    b.addEventListener("click", () => pick(i)); row.append(nm, b); box.appendChild(row);
+  });
+  function pick(i) {
+    const e = ERAS[i]; $$(".era", box).forEach((r, k) => r.classList.toggle("sel", k === i));
+    $("#era-info").innerHTML = `<h3>${e.n} <span class="muted" style="font:600 1rem var(--label);letter-spacing:.1em">ABOUT ${e.a} TO ${e.b === 1995 ? "TODAY" : e.b}</span></h3><p class="muted">${e.who}</p><p>${e.p}</p>`;
+  }
+  pick(5);
+})();
+
+const WEB = {
+  l: [
+    { n: "Bud Powell", p: "The architect of bebop piano. Evans singled him out as the pianist he admired most. The long, horn-like right-hand lines start here.", hear: ["Celia", "Celia Bud Powell"] },
+    { n: "Nat King Cole", p: "Before he was a famous singer he was a pianist with a light, swinging, perfectly placed touch. Evans called him one of the most tasteful players there was.", hear: ["Sweet Lorraine", "Sweet Lorraine King Cole Trio"] },
+    { n: "Lennie Tristano", p: "A blind Chicago pianist and teacher who played long, even, logical lines over shifting harmony. You can hear him in the early Evans, especially on fast tunes.", hear: ["Line Up", "Line Up Lennie Tristano"] },
+    { n: "George Shearing", p: "The popular master of locked-hands block chords, where both hands move together like a sax section. Evans used the technique all his life, and Shearing signed this album’s cover.", hear: ["September in the Rain", "September in the Rain George Shearing"] },
+    { n: "Debussy and Ravel", p: "Evans was a trained classical pianist. From the French impressionists he took chords used for colour, not just function, and the use of the pedal to blur them.", hear: ["Ravel, Pavane pour une infante défunte", "Ravel Pavane pour une infante défunte piano"] },
+    { n: "George Russell", p: "Composer and theorist whose Lydian Chromatic Concept (1953) gave modal jazz its grammar. He wrote showpieces for Evans and recommended him to Miles Davis.", hear: ["All About Rosie", "All About Rosie George Russell"] }
+  ],
+  r: [
+    { n: "Miles Davis", p: "It ran both ways. Davis said Evans’s sound was like crystal notes or sparkling water cascading down from a clear waterfall, and planned <i>Kind of Blue</i> around it.", hear: ["Flamenco Sketches", "Flamenco Sketches Miles Davis"] },
+    { n: "Herbie Hancock", p: "Took Evans’s harmony into the Davis quintet of the 1960s and stretched it further. He has often named Evans as a central influence on the way he hears chords.", hear: ["Dolphin Dance", "Dolphin Dance Herbie Hancock"] },
+    { n: "Chick Corea", p: "His 1968 trio album <i>Now He Sings, Now He Sobs</i> takes the equal-voices trio and makes it faster and sharper.", hear: ["Windows", "Windows Chick Corea"] },
+    { n: "Keith Jarrett", p: "His Standards Trio played with Gary Peacock and Jack DeJohnette, both of whom had worked in Evans’s trios. The singing touch and the patience come straight down the line.", hear: ["I Loves You, Porgy", "I Loves You Porgy Keith Jarrett Melody at Night"] },
+    { n: "Brad Mehldau", p: "The leading trio pianist of the generation born after Evans died. He is tired of the comparison, which tells you how often it is made.", hear: ["Exit Music (For a Film)", "Exit Music For a Film Brad Mehldau"] },
+    { n: "Fred Hersch", p: "A regular at the Village Vanguard, the room where Evans made his best-loved records, and one of his most thoughtful heirs. He recorded a full tribute album, <i>Evanessence</i>.", hear: ["The album Evanessence", "Evanessence Fred Hersch"] }
+  ]
+};
+(function web() {
+  const box = $("#web");
+  box.innerHTML = `<svg class="lines" aria-hidden="true"></svg><div class="col l"><h3>He listened to</h3></div><div class="hub">Bill<br>Evans</div><div class="col r"><h3>They listened to him</h3></div>`;
+  const svg = $("svg", box), hub = $(".hub", box), nodes = [];
+  ["l", "r"].forEach(side => WEB[side].forEach(d => { const b = el("button", { type: "button", class: "node" }, d.n); b.addEventListener("click", () => pick(b)); $(".col." + side, box).appendChild(b); nodes.push({ b, d, side }); }));
+  function lines() {
+    const R = box.getBoundingClientRect(), h = hub.getBoundingClientRect(), hy = h.top + h.height / 2 - R.top;
+    svg.innerHTML = nodes.map((n, i) => {
+      const r = n.b.getBoundingClientRect(), y = r.top + r.height / 2 - R.top;
+      const x1 = n.side === "l" ? r.right - R.left : r.left - R.left, x2 = n.side === "l" ? h.left - R.left + 6 : h.right - R.left - 6, mx = (x1 + x2) / 2;
+      return `<path data-i="${i}" class="${n.b.classList.contains("sel") ? "sel" : ""}" d="M${x1},${y} C${mx},${y} ${mx},${hy} ${x2},${hy}"/>`;
+    }).join("");
+  }
+  function pick(b) {
+    const n = nodes.find(x => x.b === b); nodes.forEach(x => x.b.classList.toggle("sel", x === n));
+    $("#web-info").innerHTML = `<p class="eyebrow">${n.side === "l" ? "An influence on Evans" : "Influenced by Evans"}</p><h3>${n.d.n}</h3><p>${n.d.p}</p><p><a class="sp" href="${sp(n.d.hear[1])}" target="_blank" rel="noopener">Hear it: ${n.d.hear[0]} &nearr;</a></p>`;
+    lines();
+  }
+  pick(nodes[0].b);
+  new ResizeObserver(lines).observe(box);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lines);
+
+  const TRIO = { before: "In most piano trios before Evans, the pianist led. The bass walked four notes to the bar and the drummer kept time. Two people accompanied one.", after: "With Scott LaFaro and Paul Motian, Evans wanted what he called simultaneous improvisation. The bass plays melodies and answers back, the drums colour and comment, and any of the three can lead. Nearly every piano trio since works this way." };
+  const trio = $("#trio");
+  const mode = m => { trio.dataset.mode = m; $("#trio-text").textContent = TRIO[m]; $$("[data-trio]", trio).forEach(b => { const on = b.dataset.trio === m; b.setAttribute("aria-pressed", on); b.classList.toggle("ghost", !on); }); };
+  $$("[data-trio]", trio).forEach(b => b.addEventListener("click", () => mode(b.dataset.trio)));
+  mode("before");
+})();
+
+/* ---------- playlists ---------- */
+const BE = "Bill Evans";
+const LISTS = [
+  { t: "Start here", s: "10 tracks", d: "Never heard him? Ten doors in, from the famous to the slightly less famous. If only one of them opens for you, follow it.",
+    x: [["Peace Piece", "Everybody Digs Bill Evans, 1959"], ["Waltz for Debby", "Waltz for Debby, 1961", "Waltz for Debby Bill Evans Trio Village Vanguard"], ["My Foolish Heart", "Waltz for Debby, 1961"], ["Autumn Leaves", "Portrait in Jazz, 1960"], ["Blue in Green", "Miles Davis, Kind of Blue, 1959", "Blue in Green Miles Davis"], ["Gloria’s Step", "Sunday at the Village Vanguard, 1961", "Gloria's Step Bill Evans"], ["Skating in Central Park", "With Jim Hall, Undercurrent, 1962"], ["Nardis", "Explorations, 1961"], ["Some Other Time", "With Tony Bennett, 1975", "Some Other Time Tony Bennett Bill Evans"], ["B Minor Waltz (For Ellaine)", "You Must Believe in Spring, 1981"]] },
+  { t: "The album, in order", s: "11 tracks", d: "The whole of Everybody Digs Bill Evans as it ran on the LP, plus the bonus track that explains Peace Piece. About 50 minutes.",
+    album: "Everybody Digs Bill Evans", x: TRACKS.map(t => [t.t, t.side === "Bonus" ? "Bonus track" : "Side " + t.side + (t.solo ? ", solo" : ", trio"), t.t.replace(" (reprise)", "") + " Everybody Digs Bill Evans"]) },
+  { t: "After midnight", s: "9 ballads", d: "Evans at his slowest and most exposed. For headphones and a dark room.",
+    x: [["Young and Foolish", "Everybody Digs Bill Evans, 1959"], ["Spring Is Here", "Portrait in Jazz, 1960"], ["Detour Ahead", "Waltz for Debby, 1961"], ["My Foolish Heart", "Waltz for Debby, 1961"], ["Danny Boy", "Solo, recorded 1962"], ["Turn Out the Stars", "With Jim Hall, Intermodulation, 1966"], ["Never Let Me Go", "Alone, 1968"], ["You Must Believe in Spring", "You Must Believe in Spring, 1981"], ["Lucky to Be Me", "Everybody Digs Bill Evans, 1959"]] },
+  { t: "Three equal voices", s: "10 tracks", d: "The trio with Scott LaFaro and Paul Motian, 1959 to 1961. Follow the bass. It almost never just keeps time.",
+    x: [["Autumn Leaves", "Portrait in Jazz"], ["Blue in Green", "Portrait in Jazz", "Blue in Green Bill Evans Portrait in Jazz"], ["Israel", "Explorations"], ["Nardis", "Explorations"], ["Gloria’s Step", "Sunday at the Village Vanguard", "Gloria's Step Bill Evans"], ["Solar", "Sunday at the Village Vanguard"], ["Alice in Wonderland", "Sunday at the Village Vanguard"], ["Jade Visions", "Sunday at the Village Vanguard"], ["Milestones", "Waltz for Debby"], ["Waltz for Debby", "Waltz for Debby", "Waltz for Debby Bill Evans Trio Village Vanguard"]] },
+  { t: "In other people’s bands", s: "9 tracks", d: "Evans as a sideman. How he changed the colour of a band from the piano stool.",
+    x: [["Concerto for Billy the Kid", "George Russell, 1956", "Concerto for Billy the Kid George Russell"], ["All About Rosie", "George Russell, 1957", "All About Rosie George Russell"], ["On Green Dolphin Street", "Miles Davis, 1958", "On Green Dolphin Street Miles Davis"], ["So What", "Miles Davis, Kind of Blue, 1959", "So What Miles Davis"], ["Blue in Green", "Miles Davis, Kind of Blue, 1959", "Blue in Green Miles Davis"], ["Flamenco Sketches", "Miles Davis, Kind of Blue, 1959", "Flamenco Sketches Miles Davis"], ["Alone Together", "Chet Baker, Chet, 1959", "Alone Together Chet Baker Chet"], ["Stolen Moments", "Oliver Nelson, The Blues and the Abstract Truth, 1961", "Stolen Moments Oliver Nelson"], ["Waltz for Debby", "Cannonball Adderley, Know What I Mean?, 1961", "Waltz for Debby Cannonball Adderley"]] },
+  { t: "Late light", s: "10 tracks", d: "1968 to 1980. Harder, faster and more urgent than the legend suggests, with farewells in between.",
+    x: [["One for Helen", "At the Montreux Jazz Festival, 1968"], ["Here’s That Rainy Day", "Alone, 1968", "Here's That Rainy Day Bill Evans Alone"], ["The Two Lonely People", "The Bill Evans Album, 1971"], ["Young and Foolish", "With Tony Bennett, 1975", "Young and Foolish Tony Bennett Bill Evans"], ["B Minor Waltz (For Ellaine)", "You Must Believe in Spring"], ["Theme from M*A*S*H", "You Must Believe in Spring", "Theme from MASH Bill Evans"], ["We Will Meet Again (For Harry)", "You Must Believe in Spring"], ["My Romance", "The Paris Concert, Edition One, 1979"], ["Letter to Evan", "The Paris Concert, Edition Two, 1979"], ["Nardis", "The Paris Concert, Edition Two, 1979", "Nardis Bill Evans Paris Concert"]] },
+  { t: "If you love Peace Piece", s: "8 neighbours", d: "The same stillness in other rooms. Two ancestors from the classical shelf, the piece it came from, the piece it became, and four heirs.",
+    x: [["Berceuse in D-flat, Op. 57", "Frédéric Chopin", "Chopin Berceuse Op. 57"], ["Gymnopédie No. 1", "Erik Satie", "Satie Gymnopédie No. 1"], ["Some Other Time", "Bill Evans, solo, 1958", "Some Other Time Everybody Digs Bill Evans"], ["Flamenco Sketches", "Miles Davis, 1959", "Flamenco Sketches Miles Davis"], ["Pavane pour une infante défunte", "Maurice Ravel", "Ravel Pavane pour une infante défunte piano"], ["I Loves You, Porgy", "Keith Jarrett, The Melody at Night, with You", "I Loves You Porgy Keith Jarrett"], ["Maiden Voyage", "Herbie Hancock, 1965", "Maiden Voyage Herbie Hancock"], ["Peace Piece", "Kronos Quartet, Music of Bill Evans", "Peace Piece Kronos Quartet"]] }
+];
+(function lists() {
+  const covers = $("#covers"), pl = $("#pl");
+  LISTS.forEach((L, i) => { const b = el("button", { type: "button", class: "cover c" + i, "aria-pressed": "false" }, `<b>${L.t}</b><span>${L.s}</span>`); b.addEventListener("click", () => show(i)); covers.appendChild(b); });
+  function show(i) {
+    const L = LISTS[i]; $$(".cover", covers).forEach((c, k) => { c.classList.toggle("sel", k === i); c.setAttribute("aria-pressed", k === i); });
+    pl.innerHTML = `<div class="pl-head"><div><p class="eyebrow">Playlist ${i + 1} of ${LISTS.length}</p><h3>${L.t}</h3></div>${L.album ? `<a class="btn" href="${sp(L.album + " " + BE, "albums")}" target="_blank" rel="noopener">Open the album on Spotify &nearr;</a>` : ""}</div>
+      <p style="max-width:65ch">${L.d}</p>
+      <ol>${L.x.map((x, k) => `<li><a href="${sp(x[2] || x[0] + " " + BE)}" target="_blank" rel="noopener"><span class="n">${String(k + 1).padStart(2, "0")}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="go">Spotify &nearr;</span></a></li>`).join("")}</ol>`;
+  }
+  show(0);
+  $("#spot").innerHTML = `<span class="eyebrow">Ready-made on Spotify:</span>
+    <a class="btn sm" href="${sp(BE, "artists")}" target="_blank" rel="noopener">Bill Evans artist page &nearr;</a>
+    <a class="btn sm ghost" href="${sp("This Is Bill Evans", "playlists")}" target="_blank" rel="noopener">“This Is Bill Evans” &nearr;</a>
+    <a class="btn sm ghost" href="${sp("Bill Evans Radio", "playlists")}" target="_blank" rel="noopener">Bill Evans Radio &nearr;</a>
+    <a class="btn sm ghost" href="${sp("Everybody Digs Bill Evans", "albums")}" target="_blank" rel="noopener">The album &nearr;</a>`;
+})();
+
+/* ---------- quiz ---------- */
+const QUIZ = [
+  { q: "How long did it take to record Everybody Digs Bill Evans?", o: ["One day", "A weekend", "Three weeks", "Most of 1958"], a: 0, why: "Everything was taped on 15 December 1958 at Reeves Sound Studios in New York." },
+  { q: "Four musicians sign the album cover. Which of these is NOT one of them?", o: ["Miles Davis", "Thelonious Monk", "Ahmad Jamal", "George Shearing"], a: 1, why: "The fourth signature belongs to Cannonball Adderley. Monk was also on Riverside, but he was not asked." },
+  { q: "Peace Piece grew out of the introduction to which song?", o: ["Autumn Leaves", "My Funny Valentine", "Some Other Time", "Summertime"], a: 2, why: "Evans meant to record Leonard Bernstein’s “Some Other Time” and stayed on its two-chord intro instead." },
+  { q: "Where does the Peace Piece vamp turn up a few months later?", o: ["Take Five", "Flamenco Sketches", "Giant Steps", "A Love Supreme"], a: 1, why: "It opens “Flamenco Sketches”, the last track on Miles Davis’s Kind of Blue, recorded in April 1959." },
+  { q: "What is a rootless voicing?", o: ["A chord played with no left hand", "A chord with no black keys", "A chord where the pianist leaves the root to the bass player", "A chord that has no name"], a: 2, why: "The pianist builds the chord from its third or seventh. The bass supplies the root and is free to move." },
+  { q: "Which instrument won Evans his college scholarship?", o: ["Piano", "Violin", "Trumpet", "Flute"], a: 3, why: "He went to Southeastern Louisiana College on a flute scholarship and later played flute and piccolo in an army band." },
+  { q: "Who played bass in the trio recorded at the Village Vanguard in June 1961?", o: ["Scott LaFaro", "Sam Jones", "Eddie Gómez", "Paul Chambers"], a: 0, why: "Scott LaFaro. He died in a car accident ten days later, aged 25." },
+  { q: "Which record label released the album?", o: ["Blue Note", "Verve", "Columbia", "Riverside"], a: 3, why: "Riverside, run by Orrin Keepnews and Bill Grauer. Its catalogue number was RLP 12-291." }
+];
+(function quiz() {
+  const box = $("#quiz-box"); let i = 0, res = [];
+  const prog = () => `<div class="prog" aria-hidden="true">${QUIZ.map((_, k) => `<i class="${res[k] === true ? "ok" : res[k] === false ? "no" : k === i ? "cur" : ""}"></i>`).join("")}</div>`;
+  function ask() {
+    const Q = QUIZ[i];
+    box.innerHTML = `${prog()}<p class="eyebrow">Question ${i + 1} of ${QUIZ.length}</p><h3>${Q.q}</h3><div class="opts">${Q.o.map((o, k) => `<button type="button" data-k="${k}">${o}</button>`).join("")}</div><p id="quiz-why" aria-live="polite" style="min-height:3.2em"></p><div class="row"><button class="btn" id="quiz-next" type="button" disabled>${i === QUIZ.length - 1 ? "See my score" : "Next question"}</button></div>`;
+    $$(".opts button", box).forEach(b => b.addEventListener("click", () => {
+      const k = +b.dataset.k, ok = k === Q.a; res[i] = ok;
+      $$(".opts button", box).forEach((x, n) => { x.disabled = true; if (n === Q.a) x.classList.add("ok"); else if (n === k) x.classList.add("no"); });
+      $("#quiz-why").innerHTML = `<b>${ok ? "Yes." : "Not quite."}</b> ${Q.why}`;
+      const nx = $("#quiz-next"); nx.disabled = false; nx.focus({ preventScroll: true });
+      if (ok) { Snd.note(72, 0, 0.4, 1.4); Snd.note(76, Snd.get() ? Snd.get().currentTime + 0.12 : 0, 0.4, 1.6); }
+    }));
+    $("#quiz-next").addEventListener("click", () => { i++; i < QUIZ.length ? ask() : done(); });
+  }
+  function done() {
+    const n = res.filter(Boolean).length;
+    const verdict = n === QUIZ.length ? "Sign the cover. You belong next to Miles." : n >= 6 ? "You dig. Cannonball would nod." : n >= 3 ? "You are getting there. Another spin of side B will help." : "Everybody starts somewhere. Start with Peace Piece.";
+    box.innerHTML = `${prog()}<p class="eyebrow">Your score</p><div class="score">${n} / ${QUIZ.length}</div><h3>${verdict}</h3><div class="row"><button class="btn" id="quiz-again" type="button">Play again</button><a class="btn ghost" href="#listen">Back to the playlists</a></div>`;
+    $("#quiz-again").addEventListener("click", () => { i = 0; res = []; ask(); });
+  }
+  ask();
+})();
+
+/* ---------- nav highlight ---------- */
+(function nav() {
+  const links = $$(".top nav a"), map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove("here")); const a = map.get(e.target.id); if (a) a.classList.add("here"); } }), { rootMargin: "-45% 0px -50% 0px" });
+  map.forEach((a, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
+})();
+})();
+</script>
+</body>
+</html>
