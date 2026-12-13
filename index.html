@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Everybody Digs Bill Evans</title>
-<meta name="claude:search" content="An interactive study guide to the jazz pianist Bill Evans, built around his 1959 Riverside album Everybody Digs Bill Evans. Visitors explore the track list on a vinyl record, play along with the two-chord vamp of Peace Piece on an on-screen piano, hear rootless voicings, scrub through a life timeline from 1929 to 1980, see where he sits in jazz history, open recommended playlists on Spotify and take a quiz. Bold mid-century record sleeve look in navy, cobalt, green, yellow and coral.">
+<meta name="claude:search" content="An interactive study guide to the jazz pianist Bill Evans, built around his album Everybody Digs Bill Evans and the 2026 film of the same name. Visitors get a primer for the film, walk through the five sets the trio with Scott LaFaro played at the Village Vanguard on 25 June 1961, play along with the two-chord vamp of Peace Piece on an on-screen piano, hear rootless voicings and a walking versus conversational bass line, scrub a life timeline, open recommended playlists on Spotify and take a quiz. Bold mid-century record sleeve look in navy, wine red, cobalt, green, yellow and coral.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Besley:ital,wght@0,400;0,600;0,900;1,400;1,700&family=Homemade+Apple&family=Libre+Franklin:wght@400;500;600;700&family=Nothing+You+Could+Do&family=Reenie+Beanie&family=Zeyada&display=swap" rel="stylesheet">
@@ -38,11 +38,12 @@ img,svg,canvas{max-width:100%}
 .b-navy{--bg:var(--navy-block);--fg:#f3f5ea;--fg-muted:#b9c3da;--card:rgba(255,255,255,.07);--rule:rgba(243,245,234,.22);--accent:#f4b41a;--on-accent:#0f1b3d}
 .b-green{--bg:#0b5a46;--fg:#f0f6ea;--fg-muted:#b9dccb;--card:rgba(255,255,255,.09);--rule:rgba(240,246,234,.24);--accent:#f4b41a;--on-accent:#0f1b3d}
 .b-blue{--bg:#1c46c4;--fg:#ffffff;--fg-muted:#d2dcfc;--card:rgba(255,255,255,.11);--rule:rgba(255,255,255,.28);--accent:#f4b41a;--on-accent:#0f1b3d}
+.b-wine{--bg:#6b1a2a;--fg:#f9efe6;--fg-muted:#e8c3c5;--card:rgba(255,255,255,.08);--rule:rgba(249,239,230,.26);--accent:#f4b41a;--on-accent:#0f1b3d}
 .b-sun{--bg:#f4b41a;--fg:#0f1b3d;--fg-muted:#4a3d12;--card:rgba(255,255,255,.5);--rule:rgba(15,27,61,.28);--accent:#0f1b3d;--on-accent:#f4b41a}
 section,footer{background:var(--bg);color:var(--fg);padding:clamp(56px,8vw,104px) 0;scroll-margin-top:56px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
-h2{font-weight:900;font-size:clamp(2.1rem,5.4vw,3.9rem);line-height:1;letter-spacing:-.015em}
+h2{font-weight:900;font-size:clamp(2.1rem,5.4vw,3.9rem);line-height:1.06;letter-spacing:-.015em}
 h3{font-weight:600;font-size:1.35rem;line-height:1.2}
 p{margin:0}
 .lede{font-size:1.2rem;line-height:1.55;max-width:62ch}
@@ -52,7 +53,7 @@ p{margin:0}
 .head{display:grid;gap:18px;margin-bottom:clamp(28px,4vw,48px)}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.b-navy :focus-visible,.b-green :focus-visible,.b-blue :focus-visible{outline-color:#f4b41a}
+.b-navy :focus-visible,.b-green :focus-visible,.b-blue :focus-visible,.b-wine :focus-visible{outline-color:#f4b41a}
 
 /* buttons */
 .btn{font:600 1rem/1 var(--label);letter-spacing:.08em;text-transform:uppercase;padding:.8em 1.25em;border:2px solid var(--fg);background:var(--fg);color:var(--bg);border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5em;transition:transform .12s}
@@ -241,16 +242,57 @@ button.key{cursor:pointer}
 .trio[data-mode="before"] .ln.lead{stroke-width:7;opacity:1}
 @keyframes talk{to{stroke-dashoffset:-24}}
 .trio .nd{transition:all .4s;fill:var(--fg)}
+.trio .nd.hit{fill:#f4b41a;transition:none}
 .trio[data-mode="before"] .nd.side{opacity:.45}
 .trio text{font:700 15px var(--label);letter-spacing:.1em;text-transform:uppercase;fill:var(--bg);text-anchor:middle}
 
+/* film */
+.credits{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 16px;margin:0 0 clamp(32px,5vw,52px)}
+.credits div{border-top:3px solid var(--accent);padding-top:10px}
+.credits dt{font:600 .85rem var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-muted)}
+.credits dd{margin:4px 0 0;font:600 1.08rem/1.3 var(--display)}
+.stepper{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));padding-top:36px;margin:14px 0 20px}
+.stepper::before{content:"";position:absolute;left:0;right:0;top:45px;height:4px;background:var(--rule);border-radius:2px}
+.stepper .win{position:absolute;top:0;bottom:-8px;background:rgba(244,180,26,.2);border-top:4px solid #f4b41a;border-radius:0 0 6px 6px}
+.stepper .win span{position:absolute;top:6px;left:10px;font:700 .85rem/1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:#f4b41a;white-space:nowrap}
+.step{position:relative;z-index:1;background:none;border:0;padding:0 2px;color:var(--fg-muted);font:600 .82rem/1.2 var(--label);letter-spacing:.06em;text-transform:uppercase;display:grid;justify-items:center;gap:10px;cursor:pointer;align-content:start}
+.step i{width:22px;height:22px;border-radius:50%;border:3px solid var(--fg);background:var(--bg);transition:transform .15s}
+.step:hover i{transform:scale(1.2)}
+.step.sel{color:var(--fg)}
+.step.sel i{background:#f4b41a;border-color:#f4b41a;transform:scale(1.4)}
+.fcard{background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:clamp(18px,3vw,32px);display:grid;gap:10px;min-height:12.5em;align-content:start}
+.fcard h3{font-size:1.9rem;font-weight:900}
+.fcard p{max-width:70ch}
+.gap-top{margin-top:clamp(36px,5vw,60px)}
+
+/* vanguard */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.set{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:14px 10px;display:grid;gap:4px;align-content:start}
+.set h3{font:600 .9rem var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--fg-muted);margin:0 6px 6px}
+.tune{display:grid;grid-template-columns:11px minmax(0,1fr);gap:9px;align-items:start;text-align:left;font:600 .98rem/1.25 var(--display);color:var(--fg);background:transparent;border:0;border-radius:6px;padding:7px 6px;cursor:pointer;transition:opacity .2s}
+.tune i{width:11px;height:11px;border-radius:50%;margin-top:5px}
+.tune small{display:block;font:500 .78rem/1.3 var(--label);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted)}
+.tune:hover{background:rgba(255,255,255,.1)}
+.tune.sel{background:#f3f5ea;color:#0f1b3d}
+.tune.sel small{color:#4d5b7a}
+.tune.dim{opacity:.28}
+.d-svv{background:#f4b41a}.d-wfd{background:#ff7a5a}.d-vault{box-shadow:inset 0 0 0 2px #b9c3da}
+.tune.sel .d-vault{box-shadow:inset 0 0 0 2px #4d5b7a}
+.dest{display:inline-flex;align-items:center;gap:7px}
+.dest i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.lafaro{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center;margin-top:clamp(40px,6vw,72px);padding-top:clamp(32px,5vw,56px);border-top:1.5px solid var(--rule)}
+.lafaro svg{display:block;width:100%;height:auto}
+.lafaro .stats{margin:8px 0 0}
+.lafaro .stat b{color:#f4b41a}
+
 /* playlists */
-.covers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
+.covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 @media (max-width:980px){.covers{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}}
 .cover{position:relative;aspect-ratio:1;border:0;border-radius:6px;padding:12px;cursor:pointer;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;color:#f3f5ea;transition:transform .15s;box-shadow:0 2px 0 rgba(15,27,61,.25)}
 .cover:hover{transform:translateY(-5px) rotate(-1.5deg)}
 .cover.sel{outline:4px solid #0f1b3d;outline-offset:3px}
-.cover b{font:900 1.12rem/1.04 var(--display);position:relative;z-index:1;text-wrap:balance}
+.cover b{font:900 1.3rem/1.04 var(--display);position:relative;z-index:1;text-wrap:balance}
 .cover span{font:600 .8rem var(--label);letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:1;margin-top:6px;opacity:.9}
 .cover::before,.cover::after{content:"";position:absolute}
 .c0{background:#0f1b3d}.c0::before{width:90%;aspect-ratio:1;border-radius:50%;background:#e9502f;top:-30%;right:-30%}
@@ -260,6 +302,9 @@ button.key{cursor:pointer}
 .c4{background:#e9502f}.c4::before{width:120%;height:28%;background:#0f1b3d;top:8%;left:-10%;transform:rotate(-12deg)}
 .c5{background:#6b4a9c}.c5::before{inset:-20%;background:radial-gradient(circle at 60% 35%,#f4b41a 0 18%,transparent 18.5%),radial-gradient(circle at 60% 35%,transparent 0 30%,rgba(243,245,234,.5) 30% 31%,transparent 31.5%)}
 .c6{background:#3b4a5c}.c6::before{inset:0;background:repeating-linear-gradient(180deg,transparent 0 13px,rgba(243,245,234,.35) 13px 14.5px);height:40%}
+.cf{background:#6b1a2a}.cf::before{top:10%;left:10%;right:10%;height:38%;background:#f9efe6;border-radius:3px}.cf::after{top:19%;left:41%;width:18%;aspect-ratio:1;border-radius:50%;background:#f4b41a}
+.cs{background:#0f1b3d}.cs::before{top:0;right:0;width:72%;height:52%;background:#f4b41a;clip-path:polygon(0 0,100% 0,100% 100%,75% 100%,75% 75%,50% 75%,50% 50%,25% 50%,25% 25%,0 25%)}
+.ca{background:#39445f}.ca::before{top:12%;left:52%;width:34%;aspect-ratio:1;border-radius:50%;border:3px solid #f3f5ea;opacity:.85;box-sizing:border-box}
 .pl{margin-top:26px;background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:clamp(18px,3.4vw,36px);display:grid;gap:18px}
 .pl-head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:end}
 .pl-head h3{font-size:2rem;font-weight:900}
@@ -296,7 +341,11 @@ footer a{color:#f4b41a}
   .hero-art{max-width:380px}
   .disc{max-width:300px}
   .life-card{min-height:0}
-  .webrow,.trio{grid-template-columns:minmax(0,1fr)}
+  .webrow,.trio,.lafaro{grid-template-columns:minmax(0,1fr)}
+  .lafaro svg{max-width:130px}
+  .sets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step span{display:none}
+  .stepper .win span{font-size:.75rem;left:6px}
   .axis button{width:16px;height:16px;margin-left:-8px;top:24px;border-width:2.5px}
   .web{grid-template-columns:minmax(0,1fr);gap:16px}
   .web svg.lines{display:none}
@@ -306,7 +355,7 @@ footer a{color:#f4b41a}
   .brand{display:none}
   .top nav{margin-left:0}
 }
-@media (max-width:520px){.q{min-height:0}}
+@media (max-width:520px){.q{min-height:0}.sets{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -319,11 +368,13 @@ footer a{color:#f4b41a}
   <div class="wrap">
     <a class="brand" href="#top">Everybody <em>Digs</em></a>
     <nav aria-label="Sections">
+      <a href="#film">The film</a>
       <a href="#album">The album</a>
       <a href="#peace-piece">Peace Piece</a>
       <a href="#sound">The sound</a>
-      <a href="#life">The life</a>
+      <a href="#vanguard">The Vanguard</a>
       <a href="#history">Jazz history</a>
+      <a href="#life">The life</a>
       <a href="#listen">Playlists</a>
       <a href="#quiz">Quiz</a>
     </nav>
@@ -336,9 +387,10 @@ footer a{color:#f4b41a}
     <h1>Everybody <em>Digs</em> <span class="nb">Bill Evans</span></h1>
     <div class="hero-grid">
       <div>
-        <p class="lede">A study guide you can play. One day in a New York studio, the 51 years of life around it, and the two chords pianists still talk about.</p>
+        <p class="lede">A study guide you can play. The 1958 album, the Sunday in 1961 that the new film is about, and the 51 years of life around them.</p>
         <div class="row" style="margin-top:26px">
-          <a class="btn hot" href="#peace-piece">Play Peace Piece yourself</a>
+          <a class="btn hot" href="#film">Seeing the film? Start here</a>
+          <a class="btn ghost" href="#peace-piece">Play Peace Piece yourself</a>
           <a class="btn ghost" href="#listen">Go straight to the music</a>
         </div>
       </div>
@@ -381,6 +433,38 @@ footer a{color:#f4b41a}
       <p class="muted" style="font-size:.95rem">Evans, embarrassed, reportedly asked his producer: &ldquo;Why didn&rsquo;t you get one from my mother?&rdquo;</p>
     </div>
     <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<section class="b-wine" id="film">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The film &middot; 2026, directed by Grant Gee</p>
+      <h2>Seeing the film? Start here</h2>
+      <p class="lede">The film borrows the album&rsquo;s title but not its year. The record was made in 1958. The story on screen happens two and a half years later, in the summer and autumn of 1961, when Evans&rsquo;s bassist Scott LaFaro was killed in a car crash and Evans stopped playing.</p>
+    </div>
+    <dl class="credits">
+      <div><dt>Director</dt><dd>Grant Gee</dd></div>
+      <div><dt>Bill Evans</dt><dd>Anders Danielsen Lie</dd></div>
+      <div><dt>Scott LaFaro</dt><dd>Will Sach</dd></div>
+      <div><dt>Also starring</dt><dd>Bill Pullman, Laurie Metcalf</dd></div>
+      <div><dt>Screenplay</dt><dd>Mark O&rsquo;Halloran, from Owen Martell&rsquo;s novel <i>Intermission</i></dd></div>
+      <div><dt>First shown</dt><dd>Berlin Film Festival 2026, where it won a Silver Bear</dd></div>
+    </dl>
+    <p class="eyebrow">How the album and the film connect. Tap through, or use the arrow keys.</p>
+    <div class="stepper" id="f-steps"></div>
+    <div class="fcard" id="f-card" aria-live="polite"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghost sm" id="f-prev" type="button">Earlier</button>
+      <button class="btn ghost sm" id="f-next" type="button">Later</button>
+    </div>
+    <h3 class="sub gap-top">Three tracks to hear before you go</h3>
+    <div class="lab" id="f-tracks" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:26px">
+      <a class="btn hot" href="#vanguard">Walk through the Sunday</a>
+      <a class="btn ghost" href="#listen" id="f-pl">Open the &ldquo;Before the film&rdquo; playlist</a>
+    </div>
+    <p class="muted" style="font-size:.92rem;margin-top:18px">No spoilers here beyond what happened in real life.</p>
   </div>
 </section>
 
@@ -479,19 +563,76 @@ footer a{color:#f4b41a}
   </div>
 </section>
 
-<section class="b-blue" id="life">
+<section class="b-navy" id="vanguard">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">1929 to 1980</p>
-      <h2>Fifty-one years</h2>
-      <p class="lede">A shy flute scholar from New Jersey becomes the most imitated pianist in jazz, and pays for it. Drag the slider, tap a dot or use the arrow keys.</p>
+      <p class="eyebrow">25 June 1961 &middot; the Village Vanguard, New York</p>
+      <h2>The Sunday</h2>
+      <p class="lede">The last day of a two-week run in a basement club on Seventh Avenue South. Riverside brought a tape machine and recorded all five sets, two in the afternoon and three at night, in front of a small crowd that talked through much of it. Two albums came out of that one day. Tap a tune to see where it ended up.</p>
     </div>
-    <div class="axis" id="axis"></div>
-    <div class="life-card" id="life-card" aria-live="polite"></div>
-    <div class="life-nav">
-      <button class="btn ghost sm" id="life-prev" type="button">Earlier</button>
-      <input type="range" id="life-range" min="0" max="1" value="0" aria-label="Move through his life">
-      <button class="btn ghost sm" id="life-next" type="button">Later</button>
+    <div class="filters" id="v-filters" role="group" aria-label="Highlight by album"></div>
+    <div class="sets" id="v-sets"></div>
+    <div class="detail" id="v-detail" aria-live="polite" style="margin-top:18px"></div>
+
+    <div class="lafaro">
+      <svg viewBox="0 0 220 520" role="img" aria-label="Cut-paper illustration of a double bass">
+        <rect x="107" y="468" width="6" height="48" fill="#f3f5ea"/>
+        <rect x="99" y="60" width="22" height="250" rx="3" fill="#1c46c4"/>
+        <circle cx="110" cy="46" r="17" fill="#e9502f"/>
+        <g stroke="#f3f5ea" stroke-width="5" stroke-linecap="round"><line x1="86" y1="72" x2="99" y2="72"/><line x1="121" y1="72" x2="134" y2="72"/><line x1="86" y1="90" x2="99" y2="90"/><line x1="121" y1="90" x2="134" y2="90"/></g>
+        <ellipse cx="110" cy="252" rx="66" ry="70" fill="#e9502f"/>
+        <ellipse cx="110" cy="372" rx="90" ry="102" fill="#e9502f"/>
+        <circle cx="16" cy="300" r="30" style="fill:var(--bg)"/>
+        <circle cx="204" cy="300" r="30" style="fill:var(--bg)"/>
+        <rect x="99" y="180" width="22" height="150" fill="#1c46c4"/>
+        <path d="M70,318 q-12,24 2,50" fill="none" stroke="#7a1f0e" stroke-width="5" stroke-linecap="round"/>
+        <path d="M150,318 q12,24 -2,50" fill="none" stroke="#7a1f0e" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="97,404 123,404 117,462 103,462" fill="#060b20"/>
+        <g stroke="#f3f5ea" stroke-width="1.6"><line x1="103" y1="64" x2="97" y2="410"/><line x1="108" y1="64" x2="106" y2="410"/><line x1="112" y1="64" x2="114" y2="410"/><line x1="117" y1="64" x2="123" y2="410"/></g>
+        <rect x="88" y="386" width="44" height="8" rx="2" fill="#f3f5ea"/>
+      </svg>
+      <div class="prose">
+        <p class="eyebrow">The bassist</p>
+        <h3 class="sub">Scott LaFaro, 1936 to 1961</h3>
+        <p>Born in New Jersey and raised in Geneva, New York, he started on clarinet and saxophone and did not pick up a bass until he was 18. Seven years later he had changed what the instrument was for. He set his strings low, played high up the neck and phrased like a horn player, fast and melodic.</p>
+        <p>Before Evans he had worked with Chet Baker and Stan Getz, and in December 1960 he played on Ornette Coleman&rsquo;s <i>Free Jazz</i>. He practised obsessively, and he told Evans exactly what he thought, about the music and about the heroin.</p>
+        <p class="muted">His instrument, built by Abraham Prescott in New Hampshire around 1825, was badly damaged in the crash. It was later restored and is still played.</p>
+        <div class="stats">
+          <div class="stat"><b>25</b><span>his age when he died</span></div>
+          <div class="stat"><b>7</b><span>years he had played bass</span></div>
+          <div class="stat"><b>4</b><span>albums with the trio</span></div>
+          <div class="stat"><b>2</b><span>of his own tunes on them</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trio" id="trio" data-mode="before">
+      <div>
+        <p class="eyebrow">Why this trio mattered</p>
+        <h3 class="sub">Three people improvising at once</h3>
+        <p id="trio-text" style="min-height:6.5em;max-width:60ch;margin-bottom:16px"></p>
+        <div class="row">
+          <button class="btn hot sm" type="button" id="trio-play" aria-pressed="false">Hear the difference</button>
+          <button class="btn sm" type="button" data-trio="before" aria-pressed="true">Before 1959</button>
+          <button class="btn ghost sm" type="button" data-trio="after" aria-pressed="false">Evans, LaFaro, Motian</button>
+        </div>
+        <p class="muted" style="font-size:.9rem;margin-top:12px">A synthesised sketch of the idea, not a recording. Switch between the two while it plays and follow the bass.</p>
+      </div>
+      <svg viewBox="0 0 340 290" role="img" aria-label="Diagram of piano, bass and drums and who leads whom">
+        <line class="ln lead" x1="170" y1="62" x2="72" y2="226"/>
+        <line class="ln lead" x1="170" y1="62" x2="268" y2="226"/>
+        <line class="ln" x1="72" y1="226" x2="268" y2="226"/>
+        <circle class="nd" id="nd-p" cx="170" cy="62" r="50"/><text x="170" y="67">Piano</text>
+        <circle class="nd side" id="nd-b" cx="72" cy="226" r="50"/><text x="72" y="231">Bass</text>
+        <circle class="nd side" id="nd-d" cx="268" cy="226" r="50"/><text x="268" y="231">Drums</text>
+      </svg>
+    </div>
+
+    <h3 class="sub gap-top">After the Sunday</h3>
+    <div class="lab" style="margin-top:14px">
+      <div class="card"><h3>Eleven days later</h3><p>On 6 July 1961 LaFaro was driving at night in upstate New York, near his home town of Geneva, when his car left the road and hit a tree. He had played the Newport Jazz Festival with Stan Getz a few days before. He was 25.</p></div>
+      <div class="card"><h3>The silence</h3><p>Evans was shattered. He stopped performing and, by his own account, did not even play at home. Paul Motian took other work. It was the following spring before Evans led a trio in a studio again, with Chuck Israels on bass.</p></div>
+      <div class="card"><h3>What the tapes became</h3><p>Evans and producer Orrin Keepnews chose the first album to show LaFaro at his best and put his name on the cover. <i>Sunday at the Village Vanguard</i> and <i>Waltz for Debby</i> now sit on almost every list of the great live jazz recordings.</p></div>
     </div>
   </div>
 </section>
@@ -514,23 +655,22 @@ footer a{color:#f4b41a}
       </div>
       <div class="web-info" id="web-info" aria-live="polite"></div>
     </div>
-    <div class="trio" id="trio" data-mode="before">
-      <div>
-        <h3 class="sub">What he did to the piano trio</h3>
-        <p id="trio-text" style="min-height:6.5em;max-width:60ch;margin-bottom:16px"></p>
-        <div class="row">
-          <button class="btn sm" type="button" data-trio="before" aria-pressed="true">Before 1959</button>
-          <button class="btn ghost sm" type="button" data-trio="after" aria-pressed="false">Evans, LaFaro, Motian</button>
-        </div>
-      </div>
-      <svg viewBox="0 0 340 290" role="img" aria-label="Diagram of piano, bass and drums and who leads whom">
-        <line class="ln lead" x1="170" y1="62" x2="72" y2="226"/>
-        <line class="ln lead" x1="170" y1="62" x2="268" y2="226"/>
-        <line class="ln" x1="72" y1="226" x2="268" y2="226"/>
-        <circle class="nd" cx="170" cy="62" r="50"/><text x="170" y="67">Piano</text>
-        <circle class="nd side" cx="72" cy="226" r="50"/><text x="72" y="231">Bass</text>
-        <circle class="nd side" cx="268" cy="226" r="50"/><text x="268" y="231">Drums</text>
-      </svg>
+  </div>
+</section>
+
+<section class="b-blue" id="life">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">1929 to 1980</p>
+      <h2>Fifty-one years</h2>
+      <p class="lede">A shy flute scholar from New Jersey becomes the most imitated pianist in jazz, and pays for it. Drag the slider, tap a dot or use the arrow keys.</p>
+    </div>
+    <div class="axis" id="axis"></div>
+    <div class="life-card" id="life-card" aria-live="polite"></div>
+    <div class="life-nav">
+      <button class="btn ghost sm" id="life-prev" type="button">Earlier</button>
+      <input type="range" id="life-range" min="0" max="1" value="0" aria-label="Move through his life">
+      <button class="btn ghost sm" id="life-next" type="button">Later</button>
     </div>
   </div>
 </section>
@@ -540,7 +680,7 @@ footer a{color:#f4b41a}
     <div class="head">
       <p class="eyebrow">Recommended playlists</p>
       <h2>Now go and listen</h2>
-      <p class="lede">Seven listening lists, each with a job. Pick a sleeve. Every track opens in Spotify.</p>
+      <p class="lede">Ten listening lists, each with a job. Pick a sleeve. Every track opens in Spotify.</p>
     </div>
     <div class="covers" id="covers"></div>
     <div class="pl" id="pl" aria-live="polite"></div>
@@ -561,7 +701,7 @@ footer a{color:#f4b41a}
 <footer class="b-navy">
   <div class="wrap">
     <p><b>About this page.</b> A fan-made study guide. It is not affiliated with the Bill Evans Estate, Riverside or Craft Recordings, or Spotify. The illustrations were drawn for this page. Track timings vary a little between editions. Spotify links open a search for the track, so you may need to pick the right version from the results.</p>
-    <p class="muted">Worth reading next: Peter Pettinger, <i>Bill Evans: How My Heart Sings</i> (Yale, 1998). Orrin Keepnews&rsquo;s original liner notes for the album. Evans&rsquo;s own essay &ldquo;Improvisation in Jazz&rdquo; on the back of <i>Kind of Blue</i>. The 1966 film <i>The Universal Mind of Bill Evans</i>.</p>
+    <p class="muted">Worth reading next: Peter Pettinger, <i>Bill Evans: How My Heart Sings</i> (Yale, 1998). Orrin Keepnews&rsquo;s original liner notes for the album. Evans&rsquo;s own essay &ldquo;Improvisation in Jazz&rdquo; on the back of <i>Kind of Blue</i>. The 1966 film <i>The Universal Mind of Bill Evans</i>. On LaFaro and the Vanguard: Helene LaFaro-Fern&aacute;ndez, <i>Jade Visions: The Life and Music of Scott LaFaro</i> (2009), Adam Gopnik&rsquo;s essay &ldquo;That Sunday&rdquo; (The New Yorker, 2001) and Owen Martell&rsquo;s novel <i>Intermission</i> (2013), the source of the 2026 film.</p>
   </div>
 </footer>
 
@@ -574,10 +714,11 @@ const el = (tag, attrs = {}, html = "") => { const e = document.createElement(ta
 const sp = (q, kind) => "https://open.spotify.com/search/" + encodeURIComponent(q) + (kind ? "/" + kind : "");
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let showList = () => {};
 
 /* ---------- audio engine: a small synthesised piano ---------- */
 const Snd = (() => {
-  let ctx = null, bus = null, verb = null;
+  let ctx = null, bus = null, verb = null, noise = null;
   function get() {
     if (ctx) { if (ctx.state === "suspended") ctx.resume(); return ctx; }
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -592,7 +733,26 @@ const Snd = (() => {
     verb.buffer = buf;
     const wet = ctx.createGain(); wet.gain.value = 0.22;
     verb.connect(wet); wet.connect(bus);
+    const nl = Math.floor(ctx.sampleRate * 0.3); noise = ctx.createBuffer(1, nl, ctx.sampleRate);
+    const nd = noise.getChannelData(0); for (let i = 0; i < nl; i++) nd[i] = Math.random() * 2 - 1;
     return ctx;
+  }
+  function pluck(midi, when, vel = 0.7, dur = 0.9) {
+    const c = get(); if (!c) return;
+    const t = Math.max(c.currentTime + 0.005, when || 0), f = 440 * Math.pow(2, (midi - 69) / 12);
+    const o = c.createOscillator(), o2 = c.createOscillator(), og = c.createGain(), lp = c.createBiquadFilter(), g = c.createGain();
+    o.type = "sawtooth"; o2.type = "sine"; o.frequency.value = f; o2.frequency.value = f; og.gain.value = 0.32;
+    lp.type = "lowpass"; lp.frequency.setValueAtTime(Math.min(2600, f * 7), t); lp.frequency.exponentialRampToValueAtTime(Math.max(220, f * 1.5), t + dur * 0.6);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vel * 0.55, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(og); og.connect(lp); o2.connect(lp); lp.connect(g); g.connect(bus);
+    o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }
+  function brush(when, vel = 0.5) {
+    const c = get(); if (!c) return;
+    const t = Math.max(c.currentTime + 0.005, when || 0), src = c.createBufferSource(), hp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = noise; hp.type = "highpass"; hp.frequency.value = 5200;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vel * 0.2, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+    src.connect(hp); hp.connect(g); g.connect(bus); src.start(t); src.stop(t + 0.2);
   }
   function note(midi, when, vel = 0.6, dur = 3) {
     const c = get(); if (!c) return;
@@ -615,7 +775,7 @@ const Snd = (() => {
     lp.connect(g); g.connect(bus); g.connect(verb);
   }
   const later = (t, fn) => { const c = get(); setTimeout(fn, c ? Math.max(0, (t - c.currentTime) * 1000) : 0); };
-  return { get, note, later };
+  return { get, note, pluck, brush, later };
 })();
 
 /* ---------- keyboard component ---------- */
@@ -885,7 +1045,7 @@ const LIFE = [
   { y: 1956, lab: "1956", chap: "Apprenticeship", h: "A debut nobody bought", p: "Guitarist Mundell Lowe plays a tape of Evans down the phone to Riverside Records. The label signs him and records <i>New Jazz Conceptions</i>. It gets fine reviews and sells about 800 copies in its first year. Evans decides he is not ready to make another.", hear: ["The first, solo Waltz for Debby", "Waltz for Debby New Jazz Conceptions"] },
   { y: 1958, lab: "1958", chap: "Breakthrough", h: "Miles, and then this album", p: "In April Miles Davis hires him. Evans is the only white musician in the most famous band in jazz, and some audiences let him know it. The touring and a new heroin habit wear him down, and he leaves in November. On 15 December he records <i>Everybody Digs Bill Evans</i>.", hear: ["On Green Dolphin Street, with the Davis sextet", "On Green Dolphin Street Miles Davis 1958"] },
   { y: 1959, lab: "1959", chap: "Breakthrough", h: "Kind of Blue, and a trio of his own", p: "Davis calls him back for two sessions in March and April. The result is the best-selling jazz album ever made, and Evans writes its liner notes, comparing the music to Japanese ink painting. By the end of the year he has found bassist Scott LaFaro and drummer Paul Motian. In December they record <i>Portrait in Jazz</i>.", hear: ["Blue in Green, from Kind of Blue", "Blue in Green Miles Davis"] },
-  { y: 1961, lab: "1961", chap: "First trio", h: "The Village Vanguard, and ten days later", p: "On Sunday 25 June the trio is recorded live at the Village Vanguard in New York. The tapes become two of the most loved albums in jazz. On 6 July Scott LaFaro dies in a car accident, aged 25. Evans stops playing in public for months and does not record with a trio again for almost a year.", hear: ["Gloria’s Step, written by LaFaro", "Gloria's Step Bill Evans Trio Village Vanguard"] },
+  { y: 1961, lab: "1961", chap: "First trio", h: "The Village Vanguard, and eleven days later", p: "On Sunday 25 June the trio is recorded live at the Village Vanguard in New York. The tapes become two of the most loved albums in jazz. On 6 July Scott LaFaro dies in a car accident, aged 25. Evans stops playing in public for months and does not record with a trio again for almost a year.", hear: ["Gloria’s Step, written by LaFaro", "Gloria's Step Bill Evans Trio Village Vanguard"] },
   { y: 1963, lab: "1963", chap: "Middle years", h: "Conversations with himself", p: "Back at work with bassist Chuck Israels, he also records <i>Undercurrent</i> with guitarist Jim Hall. Then, for Verve, he overdubs three pianos on top of each other. <i>Conversations with Myself</i> wins him his first Grammy. Six more follow.", hear: ["Skating in Central Park, with Jim Hall", "Skating in Central Park Bill Evans Jim Hall"] },
   { y: 1966, lab: "1966", chap: "Middle years", h: "Eddie Gómez joins", p: "A 21-year-old Puerto Rican bassist sits in and stays eleven years, the longest partnership of Evans’s life. The same year his father dies and he plays a solo suite in his memory at New York’s Town Hall.", hear: ["Turn Out the Stars", "Turn Out the Stars Bill Evans"] },
   { y: 1968, lab: "1968", chap: "Middle years", h: "Montreux", p: "With Gómez and a young Jack DeJohnette on drums he plays the Montreux Jazz Festival in Switzerland. The live album, with the Château de Chillon on its cover, wins a Grammy and finds him a new, younger audience in Europe.", hear: ["One for Helen, live at Montreux", "One for Helen Bill Evans Montreux"] },
@@ -912,6 +1072,118 @@ const LIFE = [
   $("#life-prev").addEventListener("click", () => go(cur - 1)); $("#life-next").addEventListener("click", () => go(cur + 1));
   $("#life").addEventListener("keydown", e => { if (e.target === range) return; if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
   go(5);
+})();
+
+/* ---------- the film ---------- */
+const FILM = [
+  { d: "15 Dec 1958", h: "The album", p: "Evans, 29 and just out of the Miles Davis band, records <i>Everybody Digs Bill Evans</i> with a borrowed rhythm section. The film takes its title from this record and almost nothing else. Scott LaFaro is not on it." },
+  { d: "Spring 1959", h: "Kind of Blue", p: "Evans goes back to Davis for two sessions and helps make the best-selling album in jazz. He now has a name. What he does not have is a band of his own." },
+  { d: "Late 1959", h: "The trio", p: "Evans hires bassist Scott LaFaro, 23, and drummer Paul Motian. On 28 December they record <i>Portrait in Jazz</i>. From the first track the bass does not just accompany. It answers back." },
+  { d: "Feb 1961", h: "Explorations", p: "The second studio album. The mood in the band is not easy. LaFaro, who stayed clear of drugs, pushes Evans hard about his heroin habit. The music is extraordinary anyway." },
+  { d: "25 June 1961", h: "The Sunday", p: "The last day of a two-week run at the Village Vanguard. Riverside records all five sets. Nobody in the room knows it is the last time the three of them will play together." },
+  { d: "6 July 1961", h: "The crash", p: "Eleven days later LaFaro dies in a car accident in upstate New York, driving at night near his home town of Geneva. He is 25." },
+  { d: "Summer 1961", h: "The silence", p: "Evans stops. For months there is no trio and no work, and by his own account he does not even play at home. This is the stretch the film lives in. Owen Martell’s novel <i>Intermission</i>, the film’s source, imagines it through the eyes of his brother, his mother and his father." },
+  { d: "Oct 1961", h: "The memorial", p: "<i>Sunday at the Village Vanguard</i> is released with “Featuring Scott LaFaro” on the cover. It opens and closes with LaFaro’s own two compositions." },
+  { d: "Spring 1962", h: "Back to the piano", p: "<i>Waltz for Debby</i>, the second album from the same Sunday, comes out early in the year. In April Evans records alone, and by May he has a new trio with bassist Chuck Israels." }
+];
+(function film() {
+  const box = $("#f-steps"), card = $("#f-card"), W0 = 4, W1 = 7; let cur = 4;
+  box.innerHTML = `<div class="win" style="left:${W0 / FILM.length * 100}%;width:${(W1 - W0 + 1) / FILM.length * 100}%"><span>What the film covers</span></div>`;
+  FILM.forEach((f, i) => { const b = el("button", { type: "button", class: "step", "aria-label": f.d + ": " + f.h }, `<i></i><span>${f.d}</span>`); b.addEventListener("click", () => go(i)); box.appendChild(b); });
+  function go(i) {
+    cur = Math.max(0, Math.min(FILM.length - 1, i)); const f = FILM[cur];
+    $$(".step", box).forEach((b, k) => b.classList.toggle("sel", k === cur));
+    card.innerHTML = `<p class="eyebrow">${f.d}${cur >= W0 && cur <= W1 ? " &middot; inside the film’s window" : cur < W0 ? " &middot; before the film" : " &middot; after the film"}</p><h3>${f.h}</h3><p>${f.p}</p>`;
+    $("#f-prev").disabled = cur === 0; $("#f-next").disabled = cur === FILM.length - 1;
+  }
+  $("#f-prev").addEventListener("click", () => go(cur - 1)); $("#f-next").addEventListener("click", () => go(cur + 1));
+  $("#film").addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
+  go(4);
+  $("#f-tracks").innerHTML = [
+    ["Gloria’s Step", "LaFaro wrote it. Listen to what the bass is doing under the piano solo. It is not keeping time. It is talking.", "Gloria's Step Bill Evans Village Vanguard"],
+    ["My Foolish Heart", "The quietest thing they played all day. You can hear glasses and conversation in the room, and three people breathing together.", "My Foolish Heart Bill Evans Waltz for Debby"],
+    ["Jade Visions", "LaFaro’s other tune, a slow chant in nine. They played it twice to end the night. It is the last thing the trio recorded.", "Jade Visions Bill Evans"]
+  ].map(t => `<div class="card"><h3>${t[0]}</h3><p>${t[1]}</p><p><a class="sp" href="${sp(t[2])}" target="_blank" rel="noopener">Play on Spotify &nearr;</a></p></div>`).join("");
+  $("#f-pl").addEventListener("click", () => showList(1));
+})();
+
+/* ---------- the Vanguard ---------- */
+const TUNES = {
+  gloria: { t: "Gloria’s Step", by: "Scott LaFaro", p: "LaFaro wrote it and named it for his girlfriend, Gloria Gabriel. The form is lopsided, 20 bars long with five-bar phrases, and the trio glides through it. Take 1 breaks off when the club’s power fails. Take 2 became the first track on the memorial album." },
+  alice: { t: "Alice in Wonderland", by: "Sammy Fain, Bob Hilliard", p: "The waltz from Disney’s 1951 film. Evans had a soft spot for tunes other jazz players thought too sweet. Listen to how the three of them stretch the waltz time without ever losing it." },
+  foolish: { t: "My Foolish Heart", by: "Victor Young, Ned Washington", p: "The opening track of <i>Waltz for Debby</i> and one of the slowest things the trio ever played. Motian is on brushes, LaFaro plays almost nothing, and you can hear glasses and conversation in the room." },
+  allofyou: { t: "All of You", by: "Cole Porter", p: "Played three times across the day and different every time. Compare the takes and you hear how little was fixed in advance." },
+  romance: { t: "My Romance", by: "Richard Rodgers, Lorenz Hart", p: "Evans opens alone and out of tempo, then the band drops in at speed. The tune stayed in his set list for the rest of his life." },
+  someother: { t: "Some Other Time", by: "Leonard Bernstein, Betty Comden, Adolph Green", p: "The Bernstein song behind “Peace Piece”. Two and a half years after the 1958 album, the same rocking two-chord figure is back, this time with the tune on top and a bass singing against it." },
+  solar: { t: "Solar", by: "Credited to Miles Davis", p: "The trio at its most conversational. For long stretches piano and bass trade phrases as equals while Motian plays around them." },
+  myman: { t: "My Man’s Gone Now", by: "George Gershwin, Ira Gershwin, DuBose Heyward", p: "The lament from <i>Porgy and Bess</i>, sung in the opera by a woman who has just lost her husband. It ended up as track two on the album that became LaFaro’s memorial." },
+  detour: { t: "Detour Ahead", by: "Herb Ellis, Johnny Frigo, Lou Carter", p: "A ballad written by a trio of working musicians and loved by other musicians. The second take, from late in the evening, made the album." },
+  debby: { t: "Waltz for Debby", by: "Bill Evans", p: "Evans wrote it in the mid-fifties for his niece. It starts as a waltz, then swings in four. The second take of the night is the one the world knows." },
+  porgy: { t: "Porgy (I Loves You, Porgy)", by: "George Gershwin, Ira Gershwin", p: "Left off both original LPs and released years later. Evans kept playing the song for the rest of his life." },
+  milestones: { t: "Milestones", by: "Miles Davis", p: "Davis’s modal tune from 1958, taken fast. LaFaro’s playing at this speed still startles bass players." },
+  jade: { t: "Jade Visions", by: "Scott LaFaro", p: "LaFaro’s second tune, a slow chant in nine beats to the bar. They played it twice in a row to end the night, and it closes the memorial album. It is the last tune the trio recorded." }
+};
+const DEST = { svv: ["Sunday at the Village Vanguard", "d-svv", "Released October 1961"], wfd: ["Waltz for Debby", "d-wfd", "Released early 1962"], vault: ["Left in the vault", "d-vault", "First issued years later"] };
+const SETS = [
+  { n: "Afternoon, set 1", x: [["gloria", "Take 1, cut short", "vault"], ["alice", "Take 1", "vault"], ["foolish", "", "wfd"], ["allofyou", "Take 1", "vault"]] },
+  { n: "Afternoon, set 2", x: [["romance", "Take 1", "wfd"], ["someother", "", "wfd"], ["solar", "", "svv"]] },
+  { n: "Evening, set 1", x: [["gloria", "Take 2", "svv"], ["myman", "", "svv"], ["allofyou", "Take 2", "svv"], ["detour", "Take 1", "vault"]] },
+  { n: "Evening, set 2", x: [["debby", "Take 1", "vault"], ["alice", "Take 2", "svv"], ["porgy", "", "vault"], ["romance", "Take 2", "vault"], ["milestones", "", "wfd"]] },
+  { n: "Evening, set 3", x: [["detour", "Take 2", "wfd"], ["gloria", "Take 3", "vault"], ["debby", "Take 2", "wfd"], ["allofyou", "Take 3", "vault"], ["jade", "Take 1", "vault"], ["jade", "Take 2", "svv"]] }
+];
+(function vanguard() {
+  const sets = $("#v-sets"), all = []; let filt = "all";
+  SETS.forEach(S => {
+    const box = el("div", { class: "set" }, `<h3>${S.n}</h3>`);
+    S.x.forEach(([k, take, d]) => {
+      const b = el("button", { type: "button", class: "tune" }, `<i class="${DEST[d][1]}"></i><span>${TUNES[k].t}<small>${take || "One take"}</small></span>`);
+      const item = { b, k, take, d, set: S.n }; all.push(item); b.addEventListener("click", () => pick(item)); box.appendChild(b);
+    });
+    sets.appendChild(box);
+  });
+  const count = d => all.filter(a => a.d === d).length;
+  const F = [["all", `The whole day (${all.length})`], ["svv", `Sunday at the Village Vanguard (${count("svv")})`], ["wfd", `Waltz for Debby (${count("wfd")})`], ["vault", `Left in the vault (${count("vault")})`]];
+  $("#v-filters").innerHTML = F.map(([k, l]) => `<button type="button" class="btn sm ${k === "all" ? "" : "ghost"}" data-f="${k}" aria-pressed="${k === "all"}">${k === "all" ? "" : `<i class="${DEST[k][1]}" style="width:11px;height:11px;border-radius:50%;display:inline-block"></i>`}${l}</button>`).join("");
+  $$("#v-filters button").forEach(b => b.addEventListener("click", () => {
+    filt = b.dataset.f; $$("#v-filters button").forEach(x => { const on = x === b; x.setAttribute("aria-pressed", on); x.classList.toggle("ghost", !on); });
+    all.forEach(a => a.b.classList.toggle("dim", filt !== "all" && a.d !== filt));
+  }));
+  function pick(it) {
+    all.forEach(a => a.b.classList.toggle("sel", a === it)); const T = TUNES[it.k], D = DEST[it.d];
+    $("#v-detail").innerHTML = `<div class="row"><span class="tag">${it.set}</span>${it.take ? `<span class="tag">${it.take}</span>` : ""}<span class="tag dest"><i class="${D[1]}"></i>${D[0]}</span></div>
+      <h3>${T.t}</h3><p class="muted">Written by ${T.by}. ${D[2]}.</p><p style="max-width:70ch">${T.p}</p>
+      <p><a class="sp" href="${sp(T.t.replace(/ \(.*\)/, "") + " Bill Evans Village Vanguard")}" target="_blank" rel="noopener">Play on Spotify &nearr;</a></p>`;
+  }
+  pick(all.find(a => a.k === "gloria" && a.take === "Take 2"));
+
+  /* the trio, drawn and played */
+  const TRIO = { before: "In most piano trios before Evans, the pianist led. The bass walked four notes to the bar and the drummer kept time. Two people accompanied one.", after: "With Scott LaFaro and Paul Motian, Evans wanted what he called simultaneous improvisation. The bass plays melodies and answers back, the drums colour and comment, and any of the three can lead. Nearly every piano trio since works this way." };
+  const trio = $("#trio"), T = { on: false, mode: "before", bpm: 126, k: 0, next: 0, timer: 0 };
+  const CH = [[53, 57, 60, 64], [53, 57, 59, 64], [52, 55, 59, 62], [55, 59, 61, 65]];
+  const WALK = [[38, 41, 45, 44], [43, 47, 50, 49], [36, 40, 43, 46], [45, 43, 40, 39]];
+  const TALK = [{ 0: [50, 1.6], 5: [57, 0.4], 6: [60, 0.5], 8: [64, 0.4], 9: [65, 1.2] }, { 2: [62, 0.4], 3: [59, 0.6], 5: [55, 0.5], 8: [53, 0.4], 9: [50, 0.6], 11: [47, 0.5] }, { 0: [48, 1.6], 6: [52, 0.34], 7: [55, 0.34], 8: [59, 0.34], 9: [62, 1.2] }, { 3: [61, 0.6], 5: [58, 0.4], 6: [57, 0.8], 9: [52, 0.6], 11: [45, 0.5] }];
+  const hit = (id, t) => Snd.later(t, () => { const n = $(id); n.classList.add("hit"); setTimeout(() => n.classList.remove("hit"), 110); });
+  function step(k, t) {
+    const bar = Math.floor(k / 12), p = k % 12, beat = 60 / T.bpm, talk = T.mode === "after";
+    if ([0, 3, 5, 6, 9, 11].includes(p) && (!talk || Math.random() < 0.8)) { Snd.brush(t, (p % 3 === 0 ? 0.5 : 0.3) * (talk ? 0.5 + Math.random() * 0.7 : 1)); hit("#nd-d", t); }
+    if (talk && Math.random() < 0.1) Snd.brush(t + beat / 6, 0.55);
+    const comp = talk ? (bar % 2 === 0 ? [0] : [5]) : [0, 8];
+    if (comp.includes(p)) { CH[bar].forEach((m, j) => Snd.note(m, t + j * 0.012, talk ? 0.3 : 0.42, 1.1)); hit("#nd-p", t); }
+    if (talk) { const e = TALK[bar][p]; if (e) { Snd.pluck(e[0], t, 0.9, e[1] * beat * 1.3); hit("#nd-b", t); } }
+    else if (p % 3 === 0) { Snd.pluck(WALK[bar][p / 3], t, 0.7, beat * 0.95); hit("#nd-b", t); }
+  }
+  function tick() { const c = Snd.get(); if (!c) return; while (T.next < c.currentTime + 0.15) { step(T.k, T.next); T.next += 60 / T.bpm / 3; T.k = (T.k + 1) % 48; } }
+  function play(on) {
+    const c = Snd.get(), b = $("#trio-play"); clearInterval(T.timer);
+    if (!c) { b.textContent = "This browser cannot play audio"; return; }
+    T.on = on; if (on) { T.k = 0; T.next = c.currentTime + 0.1; T.timer = setInterval(tick, 25); tick(); }
+    b.setAttribute("aria-pressed", on); b.textContent = on ? "Stop" : "Hear the difference";
+  }
+  const mode = m => { T.mode = m; trio.dataset.mode = m; $("#trio-text").textContent = TRIO[m]; $$("[data-trio]", trio).forEach(b => { const on = b.dataset.trio === m; b.setAttribute("aria-pressed", on); b.classList.toggle("ghost", !on); }); };
+  $$("[data-trio]", trio).forEach(b => b.addEventListener("click", () => mode(b.dataset.trio)));
+  $("#trio-play").addEventListener("click", () => play(!T.on));
+  mode("before");
+  new IntersectionObserver(es => { if (!es[0].isIntersecting && T.on) play(false); }, { rootMargin: "300px" }).observe(trio);
 })();
 
 /* ---------- jazz history ---------- */
@@ -983,17 +1255,11 @@ const WEB = {
   pick(nodes[0].b);
   new ResizeObserver(lines).observe(box);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(lines);
-
-  const TRIO = { before: "In most piano trios before Evans, the pianist led. The bass walked four notes to the bar and the drummer kept time. Two people accompanied one.", after: "With Scott LaFaro and Paul Motian, Evans wanted what he called simultaneous improvisation. The bass plays melodies and answers back, the drums colour and comment, and any of the three can lead. Nearly every piano trio since works this way." };
-  const trio = $("#trio");
-  const mode = m => { trio.dataset.mode = m; $("#trio-text").textContent = TRIO[m]; $$("[data-trio]", trio).forEach(b => { const on = b.dataset.trio === m; b.setAttribute("aria-pressed", on); b.classList.toggle("ghost", !on); }); };
-  $$("[data-trio]", trio).forEach(b => b.addEventListener("click", () => mode(b.dataset.trio)));
-  mode("before");
 })();
 
 /* ---------- playlists ---------- */
 const BE = "Bill Evans";
-const LISTS = [
+const BASE = [
   { t: "Start here", s: "10 tracks", d: "Never heard him? Ten doors in, from the famous to the slightly less famous. If only one of them opens for you, follow it.",
     x: [["Peace Piece", "Everybody Digs Bill Evans, 1959"], ["Waltz for Debby", "Waltz for Debby, 1961", "Waltz for Debby Bill Evans Trio Village Vanguard"], ["My Foolish Heart", "Waltz for Debby, 1961"], ["Autumn Leaves", "Portrait in Jazz, 1960"], ["Blue in Green", "Miles Davis, Kind of Blue, 1959", "Blue in Green Miles Davis"], ["Gloria’s Step", "Sunday at the Village Vanguard, 1961", "Gloria's Step Bill Evans"], ["Skating in Central Park", "With Jim Hall, Undercurrent, 1962"], ["Nardis", "Explorations, 1961"], ["Some Other Time", "With Tony Bennett, 1975", "Some Other Time Tony Bennett Bill Evans"], ["B Minor Waltz (For Ellaine)", "You Must Believe in Spring, 1981"]] },
   { t: "The album, in order", s: "11 tracks", d: "The whole of Everybody Digs Bill Evans as it ran on the LP, plus the bonus track that explains Peace Piece. About 50 minutes.",
@@ -1009,21 +1275,36 @@ const LISTS = [
   { t: "If you love Peace Piece", s: "8 neighbours", d: "The same stillness in other rooms. Two ancestors from the classical shelf, the piece it came from, the piece it became, and four heirs.",
     x: [["Berceuse in D-flat, Op. 57", "Frédéric Chopin", "Chopin Berceuse Op. 57"], ["Gymnopédie No. 1", "Erik Satie", "Satie Gymnopédie No. 1"], ["Some Other Time", "Bill Evans, solo, 1958", "Some Other Time Everybody Digs Bill Evans"], ["Flamenco Sketches", "Miles Davis, 1959", "Flamenco Sketches Miles Davis"], ["Pavane pour une infante défunte", "Maurice Ravel", "Ravel Pavane pour une infante défunte piano"], ["I Loves You, Porgy", "Keith Jarrett, The Melody at Night, with You", "I Loves You Porgy Keith Jarrett"], ["Maiden Voyage", "Herbie Hancock, 1965", "Maiden Voyage Herbie Hancock"], ["Peace Piece", "Kronos Quartet, Music of Bill Evans", "Peace Piece Kronos Quartet"]] }
 ];
+BASE.forEach((L, i) => { L.c = "c" + i; });
+const LISTS = [
+  BASE[0],
+  { c: "cf", t: "Before the film", s: "7 tracks", d: "About forty minutes that set up the story. The record the title comes from, the trio arriving, and five performances from the Sunday itself.",
+    x: [["Peace Piece", "The 1958 album the film is named after"], ["Autumn Leaves", "Portrait in Jazz, 1959: the trio arrives"], ["Gloria’s Step", "The Sunday: LaFaro’s own tune", "Gloria's Step Bill Evans Village Vanguard"], ["My Foolish Heart", "The Sunday: the hush", "My Foolish Heart Bill Evans Waltz for Debby"], ["Waltz for Debby", "The Sunday: the one everybody knows", "Waltz for Debby Bill Evans Trio Village Vanguard"], ["My Man’s Gone Now", "The Sunday: Gershwin’s lament", "My Man's Gone Now Bill Evans Village Vanguard"], ["Jade Visions", "The Sunday: the last tune of the night"]] },
+  BASE[1],
+  { c: "cs", t: "The whole Sunday", s: SETS.reduce((a, S) => a + S.x.length, 0) + " takes", d: "Everything that survives from 25 June 1961, in the order it was played, false start included. About two and a half hours. Put it on and stay in the room.",
+    album: "The Complete Village Vanguard Recordings 1961", x: SETS.flatMap(S => S.x.map(([k, take]) => [TUNES[k].t, S.n + (take ? ", " + take.toLowerCase() : ""), TUNES[k].t.replace(/ \(.*\)/, "") + " Bill Evans Complete Village Vanguard"])) },
+  BASE[2], BASE[3],
+  { c: "ca", t: "After the silence", s: "7 tracks", d: "What came next. The first recordings after the loss, the new trio, and the LaFaro tune Evans kept playing for the rest of his life.",
+    x: [["Danny Boy", "Solo, April 1962"], ["Re: Person I Knew", "Moon Beams, 1962"], ["Very Early", "Moon Beams, 1962"], ["How My Heart Sings", "How My Heart Sings!, 1962"], ["My Funny Valentine", "With Jim Hall, Undercurrent, 1962", "My Funny Valentine Bill Evans Jim Hall"], ["Gloria’s Step", "The Tokyo Concert, 1973", "Gloria's Step Bill Evans Tokyo Concert"], ["Nardis", "The Paris Concert, Edition Two, 1979", "Nardis Bill Evans Paris Concert"]] },
+  BASE[4], BASE[5], BASE[6]
+];
 (function lists() {
   const covers = $("#covers"), pl = $("#pl");
-  LISTS.forEach((L, i) => { const b = el("button", { type: "button", class: "cover c" + i, "aria-pressed": "false" }, `<b>${L.t}</b><span>${L.s}</span>`); b.addEventListener("click", () => show(i)); covers.appendChild(b); });
+  LISTS.forEach((L, i) => { const b = el("button", { type: "button", class: "cover " + L.c, "aria-pressed": "false" }, `<b>${L.t}</b><span>${L.s}</span>`); b.addEventListener("click", () => show(i)); covers.appendChild(b); });
   function show(i) {
     const L = LISTS[i]; $$(".cover", covers).forEach((c, k) => { c.classList.toggle("sel", k === i); c.setAttribute("aria-pressed", k === i); });
     pl.innerHTML = `<div class="pl-head"><div><p class="eyebrow">Playlist ${i + 1} of ${LISTS.length}</p><h3>${L.t}</h3></div>${L.album ? `<a class="btn" href="${sp(L.album + " " + BE, "albums")}" target="_blank" rel="noopener">Open the album on Spotify &nearr;</a>` : ""}</div>
       <p style="max-width:65ch">${L.d}</p>
       <ol>${L.x.map((x, k) => `<li><a href="${sp(x[2] || x[0] + " " + BE)}" target="_blank" rel="noopener"><span class="n">${String(k + 1).padStart(2, "0")}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="go">Spotify &nearr;</span></a></li>`).join("")}</ol>`;
   }
-  show(0);
+  show(0); showList = show;
   $("#spot").innerHTML = `<span class="eyebrow">Ready-made on Spotify:</span>
     <a class="btn sm" href="${sp(BE, "artists")}" target="_blank" rel="noopener">Bill Evans artist page &nearr;</a>
     <a class="btn sm ghost" href="${sp("This Is Bill Evans", "playlists")}" target="_blank" rel="noopener">“This Is Bill Evans” &nearr;</a>
     <a class="btn sm ghost" href="${sp("Bill Evans Radio", "playlists")}" target="_blank" rel="noopener">Bill Evans Radio &nearr;</a>
-    <a class="btn sm ghost" href="${sp("Everybody Digs Bill Evans", "albums")}" target="_blank" rel="noopener">The album &nearr;</a>`;
+    <a class="btn sm ghost" href="${sp("Everybody Digs Bill Evans", "albums")}" target="_blank" rel="noopener">The album &nearr;</a>
+    <a class="btn sm ghost" href="${sp("Sunday at the Village Vanguard Bill Evans", "albums")}" target="_blank" rel="noopener">Sunday at the Village Vanguard &nearr;</a>
+    <a class="btn sm ghost" href="${sp("Waltz for Debby Bill Evans", "albums")}" target="_blank" rel="noopener">Waltz for Debby &nearr;</a>`;
 })();
 
 /* ---------- quiz ---------- */
@@ -1034,7 +1315,10 @@ const QUIZ = [
   { q: "Where does the Peace Piece vamp turn up a few months later?", o: ["Take Five", "Flamenco Sketches", "Giant Steps", "A Love Supreme"], a: 1, why: "It opens “Flamenco Sketches”, the last track on Miles Davis’s Kind of Blue, recorded in April 1959." },
   { q: "What is a rootless voicing?", o: ["A chord played with no left hand", "A chord with no black keys", "A chord where the pianist leaves the root to the bass player", "A chord that has no name"], a: 2, why: "The pianist builds the chord from its third or seventh. The bass supplies the root and is free to move." },
   { q: "Which instrument won Evans his college scholarship?", o: ["Piano", "Violin", "Trumpet", "Flute"], a: 3, why: "He went to Southeastern Louisiana College on a flute scholarship and later played flute and piccolo in an army band." },
-  { q: "Who played bass in the trio recorded at the Village Vanguard in June 1961?", o: ["Scott LaFaro", "Sam Jones", "Eddie Gómez", "Paul Chambers"], a: 0, why: "Scott LaFaro. He died in a car accident ten days later, aged 25." },
+  { q: "Who played bass in the trio recorded at the Village Vanguard in June 1961?", o: ["Scott LaFaro", "Sam Jones", "Eddie Gómez", "Paul Chambers"], a: 0, why: "Scott LaFaro. He died in a car accident eleven days later, aged 25." },
+  { q: "The 2026 film Everybody Digs Bill Evans takes its title from the 1958 album. When is its story mainly set?", o: ["1958, during the album session", "1959, during Kind of Blue", "1961, after the Village Vanguard", "1980, in his last week"], a: 2, why: "The film follows the months after 25 June 1961, when Scott LaFaro was killed and Evans stopped playing." },
+  { q: "How many sets did the trio play on that Sunday at the Village Vanguard?", o: ["One", "Two", "Three", "Five"], a: 3, why: "Two in the afternoon and three in the evening. Riverside taped all of them, and two albums were cut from the day." },
+  { q: "Sunday at the Village Vanguard opens and closes with tunes written by LaFaro. Which two?", o: ["Gloria’s Step and Jade Visions", "Solar and Milestones", "Waltz for Debby and Detour Ahead", "Nardis and Israel"], a: 0, why: "“Gloria’s Step” opens the album and “Jade Visions” closes it. They are the only two LaFaro compositions the trio recorded." },
   { q: "Which record label released the album?", o: ["Blue Note", "Verve", "Columbia", "Riverside"], a: 3, why: "Riverside, run by Orrin Keepnews and Bill Grauer. Its catalogue number was RLP 12-291." }
 ];
 (function quiz() {
@@ -1054,7 +1338,7 @@ const QUIZ = [
   }
   function done() {
     const n = res.filter(Boolean).length;
-    const verdict = n === QUIZ.length ? "Sign the cover. You belong next to Miles." : n >= 6 ? "You dig. Cannonball would nod." : n >= 3 ? "You are getting there. Another spin of side B will help." : "Everybody starts somewhere. Start with Peace Piece.";
+    const verdict = n === QUIZ.length ? "Sign the cover. You belong next to Miles." : n >= 8 ? "You dig. Cannonball would nod." : n >= 4 ? "You are getting there. Another spin of side B will help." : "Everybody starts somewhere. Start with Peace Piece.";
     box.innerHTML = `${prog()}<p class="eyebrow">Your score</p><div class="score">${n} / ${QUIZ.length}</div><h3>${verdict}</h3><div class="row"><button class="btn" id="quiz-again" type="button">Play again</button><a class="btn ghost" href="#listen">Back to the playlists</a></div>`;
     $("#quiz-again").addEventListener("click", () => { i = 0; res = []; ask(); });
   }
